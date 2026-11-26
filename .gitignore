@@ -7,3 +7,6 @@
 *.zip
 *_files/
 files 2/
+
+/.quarto/
+**/*.quarto_ipynb

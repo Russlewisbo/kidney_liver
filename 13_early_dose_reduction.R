@@ -9,6 +9,10 @@
 #     in-hospital death HR 0.59 (95 % CI 0.36-0.97) favouring LATE adjustment.
 #     Horstink 2025 scoping review: 11 studies, 1,407 patients, high risk of bias.
 # All values from the cited label text / abstracts; no simulation.
+# Error bars: Wilson 95 % CI computed here from the label counts (not in the label).
+# RECLAIM (Mazuski 2016): the meropenem comparator was ALSO renally reduced at
+#   CrCl 31-50 (1 g q12h), so the contrast is the depth of reduction, not
+#   reduced vs unreduced. Check the ASPECT-cIAI protocol for the same point.
 # =============================================================================
 suppressPackageStartupMessages({library(dplyr); library(ggplot2); library(patchwork)})
 col_blue <- "#1f77b4"; col_grey <- "#9aa3ad"; col_navy <- "#1f3a5f"; col_dark <- "#4a4a4a"; col_red <- "#b03a3a"
@@ -23,17 +27,20 @@ lab <- tribble(~drug, ~arm, ~n, ~N,
   "Ceftolozane/\ntazobactam\nCrCl > 50 (reference)", "Meropenem", 355, 404) |>
   mutate(pct = 100 * n / N, drug = factor(drug, unique(drug)[c(3, 1, 2)]),
          arm = factor(arm, c("New agent", "Meropenem")),
-         lab = sprintf("%.0f%%\n%d/%d", pct, n, N))
+         lab = sprintf("%.0f%%\n%d/%d", pct, n, N),
+         lo = 100 * mapply(\(x, m) prop.test(x, m, correct = FALSE)$conf.int[1], n, N),
+         hi = 100 * mapply(\(x, m) prop.test(x, m, correct = FALSE)$conf.int[2], n, N))
 
 pa <- ggplot(lab, aes(drug, pct, fill = arm)) +
   geom_col(position = position_dodge(0.84), width = 0.56) +
-  geom_text(aes(label = lab), position = position_dodge(0.84), vjust = -0.25, size = 3.9, lineheight = 0.9, color = col_navy) +
+  geom_errorbar(aes(ymin = lo, ymax = hi), position = position_dodge(0.84), width = 0.16, linewidth = 0.7, color = col_dark) +
+  geom_text(aes(y = hi, label = lab), position = position_dodge(0.84), vjust = -0.25, size = 3.9, lineheight = 0.9, color = col_navy) +
   scale_fill_manual(values = c("New agent" = col_blue, "Meropenem" = col_grey), name = NULL,
-                    labels = c("Renally adjusted new agent", "Meropenem comparator")) +
-  scale_y_continuous(limits = c(0, 108), breaks = seq(0, 100, 25), expand = c(0, 0), labels = \(x) paste0(x, "%")) +
+                    labels = c("New agent, renally reduced", "Meropenem comparator, also renally reduced")) +
+  scale_y_continuous(limits = c(0, 112), breaks = seq(0, 100, 25), expand = c(0, 0), labels = \(x) paste0(x, "%")) +
   labs(x = NULL, y = "Clinical cure, cIAI (MITT)",
-       title = "Label precautions: cure fell at CrCl 30-50 mL/min",
-       subtitle = "FDA prescribing information, section 5.1, both agents") +
+       title = "Label precautions: lower cure at CrCl 30-50 mL/min",
+       subtitle = "FDA prescribing information, section 5.1. Bars: Wilson 95% CI.\nSubgroups of 36 and 66 patients; the comparator dose was reduced too") +
   base_theme(16) + theme(legend.position = "bottom", panel.grid.major.x = element_blank(),
                          axis.text.x = element_text(size = 12, lineheight = 0.88))
 
@@ -47,9 +54,9 @@ pb <- ggplot(fo, aes(hr, study)) +
   annotate("text", x = 1.05, y = 0.55, label = "favours early", hjust = 0, size = 4, color = col_dark) +
   scale_x_log10(limits = c(0.28, 1.6), breaks = c(0.3, 0.5, 1, 1.5)) +
   scale_y_discrete(expand = expansion(add = c(0.6, 0.7))) +
-  labs(x = "Hazard ratio, in-hospital death (log scale)", y = NULL,
+  labs(x = "Hazard ratio, in-hospital death (log)", y = NULL,
        title = "Cohort: later adjustment,\nlower in-hospital mortality",
-       subtitle = "Scoping review: 11 studies,\n1,407 patients, high risk of bias") +
+       subtitle = "Observational; late adjusters must survive\nto be adjusted. Scoping review of 11 studies:\nhigh risk of bias") +
   base_theme(16) + theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 12.5, lineheight = 0.9, color = col_dark))
 
 p <- pa + pb + plot_layout(widths = c(1.5, 1))

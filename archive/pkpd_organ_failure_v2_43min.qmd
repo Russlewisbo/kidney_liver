@@ -1,0 +1,742 @@
+---
+title: "Optimizing antimicrobial therapy in patients with liver and kidney failure"
+subtitle: "A PK/PD perspective, centred on β-lactams"
+author: "Russell E. Lewis, Pharm.D., FCCP"
+date: today
+format:
+  revealjs:
+    theme: custom.scss
+    slide-number: true
+    transition: fade
+    incremental: false
+    embed-resources: true
+    title-slide-attributes:
+      data-background-color: "#b20e10"
+bibliography: [refs.bib, refs_additions.bib]
+lightbox: true
+csl: diagnostic-microbiology-and-infectious-disease-author-year.csl
+---
+
+# Optimizing antimicrobial therapy <br> in patients with liver and kidney dysfunction {.light-text background-color="#b20e10" background-image="figures/icu_pt.png" background-opacity="0.2" background-size="cover"}
+
+<center>
+
+<br>
+
+**Russell E. Lewis, Pharm.D., FCCP** <br> Associate Professor of Infectious Diseases <br>
+
+<br>
+
+![](DMM_newlogo.png){fig-align="center" width="330"}
+
+![](lewis-lab-hex-sticker-white-transparent.png){fig-align="center" width="100"}
+
+russelledward.lewis\@unipd.it
+
+[https://lewis-id-lab.github.io](https://lewis-id-lab.github.io/)
+
+</center>
+
+::: notes
+**Say** (about 0.5 min). Thank you for the invitation. I am Russell Lewis, from the infectious diseases group at the University of Padua.
+
+This talk is about one bedside question: what dose do you give when the kidneys or the liver are failing? I will stay mostly with the β-lactams, because that is where most of these decisions are made, and I will be explicit about where the evidence is a randomised trial, where it is a cohort, and where it is my own simulation.
+
+Timing guide: about 43 minutes at the pace in these notes. For a 30-minute slot, drop the cefepime slide, the cirrhosis GFR slide, the MIPD workflow, the hepatic table and the phenytoin-correction slide, and shorten the CRRT pair to the figure only.
+:::
+
+## This talk emphasized three key factors of antibiotic dosing <br> for patients with impaired kidney or liver function
+
+<br> <br>
+
+:::::: columns
+::: {.column width="33%"}
+**Dose for the infection first,** <br>**toxicity avoidance later**
+
+</center>
+
+<br>
+
+![](figures/infection-first-icon.png){fig-align="left"}
+:::
+
+::: {.column width="33%"}
+**Better to measure CrCl and drug exposures than estimate**
+
+![](figures/better-to-measure-icon-v2.png){fig-align="center"}
+:::
+
+::: {.column width="33%"}
+**Protein binding is not a constant and impacts dosing**
+
+![](figures/antibiotic-albumin-binding-icon.png){fig-align="left"}
+:::
+::::::
+
+::: notes
+**Say** (about 1 min). Three changes in how we dose, and each section of the talk defends one.
+
+First: dose for the infection first. In the first one or two days, the bigger risk for a septic patient is under-dosing, not toxicity.
+
+Second: it is better to measure than to estimate. Creatinine equations, Child-Pugh scores and label tables are estimates, and in critical illness they are wrong in predictable directions.
+
+Third: protein binding is not a constant. The unbound fraction printed in the textbook is not the unbound fraction in your patient, and that matters most for the highly bound drugs.
+
+These three images come back at the end, so you will know which claim we are on.
+
+**Background and if asked.** Mapping slide. The same three images return at the end. Each section opens with the image shown here.
+:::
+
+# 1 · Dose for the infection first, <br> toxicity avoidance later {background-color="#b20e10"}
+
+<br> <br>
+
+![](figures/infection-first-icon.png){fig-align="center"}
+
+::: notes
+**Say** (about 0.2 min). First claim: dose for the infection first.
+:::
+
+## Hypothetical patient
+
+<br> <br>
+
+- 58-year-old, alcohol-related cirrhosis (Child-Pugh B, albumin 2.2 g/dL)
+
+- Presents with septic shock from secondary peritonitis
+
+- Creatinine 2.1 mg/dL (baseline 0.8), no urine for 6 h.
+
+- **Meropenem is ordered; the renal-dosing table in package labeling proposes 1 g q12h.**
+
+::: notes
+**Say** (about 1 min). Let me give you a patient, because everything that follows applies to her.
+
+She is 58, with alcohol-related cirrhosis, Child-Pugh B, albumin 2.2. She arrives in septic shock from secondary peritonitis. Her creatinine is 2.1, against a baseline of 0.8, and she has passed no urine for six hours.
+
+Meropenem is ordered, and the renal dosing table proposes 1 gram every 12 hours. Pause here and ask the room: who would sign that order? Most people will, because the table says so and the creatinine is high.
+
+Keep her in mind. On the next slide we run her first 48 hours.
+:::
+
+## Dose adjustment in the first 24-48 hours: A good idea?
+
+::: r-stack
+![](figures/aki_sim_01.png){width="980"}
+
+![](figures/aki_sim_02.png){.fragment width="980"}
+
+![](figures/aki_sim_03.png){.fragment width="980"}
+
+![](figures/aki_sim_04.png){.fragment width="980"}
+
+![](figures/aki_sim_05.png){.fragment width="980"}
+
+![](figures/aki_sim_06.png){.fragment width="980"}
+:::
+
+<br> <br>
+
+::: aside
+Mechanistic simulation of the patient on the previous slide, not data. Meropenem model V 28.2 L, typical CL 8.35 L/h: [@bastida2020]. The recovery trajectory and the creatinine pool are assumed; timing of resolution [@crass2019], ARC prevalence [@hefny2022; @udy2014]. MIC 2 mg/L (EUCAST breakpoint); meropenem is \~2% bound, so unbound = total
+:::
+
+::: notes
+**Say** (about 3 min). This is a simulation of that patient, not data, and I will say so before anyone asks.
+
+\[Click through the six builds.\] At hour 12 the table dose looks perfect: the whole interval is above the MIC, and she is still almost anuric. Now hour 24. Her urine came back overnight and her measured clearance is already about 117 mL/min. But the morning creatinine is still 2.0, Cockcroft-Gault reads 40, and the table says keep going with 1 gram every 12 hours. Nobody at the bedside is wrong. The number everyone is looking at describes yesterday's kidney.
+
+From hour 24 to 36 she is above the MIC for half the interval; from 36 to 48, 44%. Nearly 13 of her first 48 hours are spent below the MIC. The creatinine only normalises on day 3, after the under-dosing has already happened.
+
+The point: a dose fixed on the admission creatinine is a dose fixed on the worst kidney function she will ever have. The signal to watch was the urine output, not the creatinine.
+
+Transition: is this one invented patient, or is it common? Next slide.
+
+**Background and if asked.** What happens to the patient we have just met, if nobody changes the order. Three coupled models. Kidney: measured creatinine clearance rises from 20 to 160 mL/min, most of it between hours 16 and 28 - the abrupt return of urine output when septic shock reverses. That trajectory is assumed, but the overshoot into augmented clearance is what happens in about four of ten ICU patients, and the hyperdynamic circulation of cirrhosis favours it. 160 is a deliberately modest plateau: it is just above the usual threshold for augmented clearance, not an extreme. Creatinine: one pool, but sized to this patient - 55 L, because creatinine distributes in total body water and she has been resuscitated and has ascites - with constant production set so that a clearance of 100 returns her stated baseline of 0.8 mg/dL, sampled once a day as in practice. Meropenem: V 28.2 L from Bastida's decompensated-cirrhosis model, clearance 2.4 L/h non-renal plus 0.085 L/h per mL/min, calibrated so CrCl 70 returns Bastida's typical 8.35 L/h. Drug half-life falls from 4.8 h to 1.2 h.
+
+Why the creatinine is late, in one sentence you can say aloud: the plasma level can only approach its new steady state with a half-life of distribution volume divided by clearance, which here is 11 hours while the clearance is still 60 mL/min. It cannot fall faster than that no matter how fast the kidney recovers, and it is slowest exactly when the kidney is still worst - so it reports the recovery late, and reports it later the more there is to report.
+
+Click through. Hour 12: the table dose looks perfect, 100% of the interval above MIC, and she is still making almost no urine. Hour 24 is the slide that matters - her urine turned on overnight and her measured clearance is already 117 mL/min, but the morning creatinine is 2.0, Cockcroft-Gault reads 40, and the table says keep 1 g q12h. Nobody is wrong at the bedside; the number everyone is looking at is reporting the kidney she had yesterday. Hours 24-36: 50% of the interval above MIC. Hours 36-48: 44% - scraping the classical 40% fT\>MIC carbapenem target and nowhere near the 100% fT\>MIC used in critical illness. Against 4x MIC the four intervals are 86, 71, 28 and 23%. Nearly 13 of the 48 hours are spent below MIC, the first gap opening at hour 30. The creatinine only reads 0.5 on the morning of day 3, by which time the under-dosing is over and done.
+
+If asked what she should have had: the trigger was the urine output, not the creatinine. The same gram given q8h as a 30-minute infusion takes the last interval from 44% to 56%, q8h over 3 h to 79%, and 2 g q8h over 3 h reaches 100%.
+
+If challenged. One deterministic patient, no between-patient variability, and the trajectory is mine. The plateau drives the headline number: the slide uses 160 mL/min and the last interval is 44%; at 130 it is 52%, at 190 it is 38%. Concede that and keep the structural point, which does not depend on the exact plateau - a dose fixed on the admission creatinine is a dose fixed on the worst kidney function the patient will have.
+:::
+
+## More than half of the acute kidney injury present when infection is diagnosed resolves within 48 hours
+
+![](figures/aki_resolution.png){fig-align="center" width="900"}
+
+::: aside
+Admission AKI and 48-h resolution: [@crass2019]. AKI in 57.3% of ICU patients: [@hoste2015]
+:::
+
+::: notes
+**Say** (about 1.5 min). It is common. On the left, from Crass 2019: kidney injury is already present when infection is diagnosed in about one in four pneumonias and one in five abdominal or urinary infections.
+
+On the right is the number to remember: of 100 patients with kidney injury at diagnosis, 57 have recovered by 48 hours.
+
+Our dosing tables come from patients with stable chronic kidney disease. Patients with infection have unstable kidney function, which most often gets better. So if we cut the dose on day 1, more than half the time we are cutting it for a kidney injury that will be gone by day 3.
+
+Transition: does reducing early actually cause harm?
+
+**Background and if asked.** Dose-adjustment tables come from stable chronic kidney disease; our patients have unstable kidney function. Crass 2019 abstract: AKI on admission in 27.1% (pneumonia), 19.5% (intra-abdominal), 20.0% (urinary), 9.7% (skin); resolved by 48 h in 57.2%. AKI-EPI: 1032 of 1802 ICU patients (57.3%, 95% CI 55.0-59.6) had AKI. In cirrhosis with septic shock, renal dysfunction was present in 71.5% vs 54.8% without cirrhosis (Galbois 2014). Introduce the patient, then go straight to the next slide and run her first 48 hours.
+:::
+
+## Reducing β-lactam doses for kidney injury in the first 24–48 hours is associated with worse outcomes
+
+![](figures/early_dose_reduction.png){fig-align="center" width="950"}
+
+::: aside
+Label precautions (section 5.1): [@fda_zerbaxa2022; @fda_avycaz2025]; rationale: [@crass2019; @kullar2017]. Scoping review: [@horstink2025]. Cohort: [@aldardeer2024]
+:::
+
+::: notes
+**Say** (about 1.5 min). There are two kinds of signal, and both point the same way.
+
+On the left are the registration trials. Both the ceftolozane-tazobactam and ceftazidime-avibactam labels carry a precaution: in complicated intra-abdominal infection, cure fell to under 50% in patients with a creatinine clearance of 30 to 50, against about 70% with meropenem. For ceftazidime-avibactam the label notes that these patients received a lower daily dose than is now recommended, and the renal adjustment was later revised upward.
+
+On the right is a cohort: patients whose dose was adjusted later had lower in-hospital mortality, hazard ratio 0.59.
+
+Be honest about the strength: small subgroups, observational data, high risk of bias in the scoping review. It is an association, not proof. But it does not support early dose reduction, and it applies to wide-therapeutic-index drugs only.
+
+Transition: if not a reduced dose, then what? A loading dose and a prolonged infusion.
+
+**Background and if asked.** Association, not proof. Both FDA labels carry a precaution that cIAI cure was lower at CrCl 30-50 mL/min: ceftolozane/tazobactam 47.8% (11/23) vs meropenem 69.2% (9/13), against 85.2% vs 87.9% above 50; ceftazidime/avibactam 45% (14/31) vs 74% (26/35). The ceftazidime/avibactam label adds that these patients received a 33% lower daily dose than is now recommended: the renal adjustment itself was revised upward. Caveats: small subgroups (36 and 66 patients); Kullar 2017 showed the ceftolozane difference disappears in the microbiologically evaluable population (72.7% vs 71.4%). Horstink 2025: 11 studies, 1,407 patients, high risk of bias. Aldardeer 2024: prospective observational, 84 early vs 140 late adjusters, HR 0.588 (0.355-0.974). Wide-therapeutic-index drugs only.
+:::
+
+## Prolonged infusion after a loading dose lowers mortality in pooled trials; the two largest single trials were neutral
+
+![](figures/prolonged_infusion_forest.png){fig-align="center" width="950"}
+
+::: aside
+Trials and syntheses: [@monti2023; @dulhunty2024; @abdulaziz2024; @hong2026]. Guideline: [@prescott2026]. Inset: mechanistic simulation, structural model [@bastida2020], variability assumed
+:::
+
+::: notes
+**Say** (about 2 min). This is how to dose in the first 48 hours: a full loading dose, then a prolonged infusion.
+
+Look at the forest plot. The two largest single trials, MERCY and BLING III, were neutral; BLING III just missed, P = 0.08. But pooled, the 2024 meta-analysis of 18 trials and the 2026 update of 28 trials both show lower mortality, relative risk about 0.86 to 0.91. Surviving Sepsis 2026 now makes a strong recommendation for prolonged infusion after a loading dose.
+
+The inset is our own simulation. It shows that the benefit is concentrated in patients with high clearance, where a bolus leaves a long gap below the MIC. That is also why a pooled effect can coexist with neutral trials in mixed populations.
+
+One caution if asked: this supports prolonged versus bolus infusion. It does not show that continuous beats extended infusion; there is a backup slide on that.
+
+Transition: so is there any downside to giving more? Yes, and here it is.
+
+**Background and if asked.** How to dose in the first 48 h: a full loading dose, then prolonged infusion. MERCY (n = 607): RR 0.96 (0.81-1.13). BLING III (n = 7,031): 90-day mortality 24.9% vs 26.8%, OR 0.91 (0.81-1.01), P = 0.08; clinical cure 55.7% vs 50.0%. Meta-analysis of 18 RCTs (n = 9,108): RR 0.86 (95% CrI 0.72-0.98). 2026 focused update: 28 RCTs, RR 0.91 (0.85-0.97). Surviving Sepsis 2026: strong recommendation, moderate certainty, prolonged infusion for maintenance after a loading dose. Note the mixed effect measures (OR for BLING III). The inset is OUR simulation, not data, and it needs one honest caveat if anyone asks whether continuous really beats extended infusion. All four arms deliver 3 g/day. At MIC 2 and the stringent 100% fT\>MIC target: typical clearance 75% (q8h bolus) / 89% (q8h 3-h) / 98% (q6h 3-h) / 100% (CI); high clearance 11% / 24% / 54% / 100%. But at 50% fT\>MIC every prolonged regimen reaches 99-100% in both strata, and at the SAME daily dose moving from q8h to q6h recovers most of the gap. So the apparent superiority of continuous infusion is a TROUGH phenomenon driven by the stringent target and the long interval - meropenem's half-life at augmented clearance is about 1.2 h, so an 8-hour interval leaves no trough - not a property of the infusion mode as such. That is why published extended-versus-continuous comparisons using 50-60% fT\>MIC, or q6h dosing, find little or no difference. The defensible claim, and the one the trials randomised, is PROLONGED (extended or continuous) versus bolus; do not claim continuous over extended from this figure. It explains why a pooled effect can coexist with neutral trials in mixed populations.
+:::
+
+## In kidney failure, overexposure is measurable harm: <br> cefepime neurotoxicity tracks the trough concentration
+
+![](figures/cefepime_neurotoxicity.png){fig-align="center" width="950"}
+
+::: aside
+Thresholds: [@boschungpasquier2020; @imani2017]. Time course: [@payne2017]. Randomised comparison: [@qian2023]
+:::
+
+::: notes
+**Say** (about 1.5 min). This is the counterweight. 'Dose for the infection first' is about the first 48 hours. It does not license sustained overexposure once kidney failure persists.
+
+Cefepime is the clearest example. In Boschung-Pasquier, neurotoxicity tracked the trough: no case below about 8 mg/L, every patient above 38 had it. The time course matters clinically. It appears a median of four days into therapy, late enough that it is usually called sepsis-associated delirium, and it improves within about two days of stopping the drug.
+
+ACORN, the randomised comparison with piperacillin-tazobactam, found no difference in kidney injury or death but fewer days alive and free of delirium and coma with cefepime.
+
+Take-home: day 1, give enough. Day 3 onward, if the kidney has not recovered, reduce, and for cefepime consider measuring.
+
+Transition: that brings us to the second claim: how do we know what the kidney is doing?
+
+**Background and if asked.** The counterweight: the first-48-h argument is not a licence for sustained overexposure. Medians and IQRs as reported; patient-level data are not public, so no points are drawn. Boschung-Pasquier 2020 (n = 319 with troughs): neurotoxicity in 23.2%; eGFR 35 vs 82 mL/min/1.73 m² in those with vs without neurotoxicity; 6.3 (4.1-8.6) vs 21.6 (17.0-28.6) mg/L; none below 7.7, all above 38.1. ACORN (n = 2,511): cefepime vs piperacillin-tazobactam, no difference in AKI or death (OR 0.95, 0.80-1.13); fewer days alive and free of delirium and coma with cefepime (OR 0.79, 0.65-0.95). Time course, if asked: Payne 2017 (systematic review, 37 reports, 135 patients; median age 69, renal dysfunction in 80%, ICU in 81%) found neurotoxicity a median of 4 days (IQR 2-6) after starting cefepime - late enough that it is usually attributed to the sepsis or to ICU delirium rather than to the drug - and clinical improvement a median of 2 days (IQR 1-3) after the intervention, which in 81% of cases was simply stopping the drug. All 135 had altered mental status; reduced consciousness 47%, myoclonus 42%, confusion 42%, seizures 13%; every one of the 98 patients who had an EEG had abnormalities, a quarter of them non-convulsive status epilepticus. 26% occurred on doses appropriate for renal function, so a correct dose does not exclude it. 87% survived and 89% improved once the drug was stopped. Deliberately cefepime-only; vancomycin and aminoglycoside toxicity belong to the narrow-index exception at the end.
+:::
+
+# 2 · Better to measure than estimate {background-color="#b20e10"}
+
+![](figures/better-to-measure-icon-v2.png){fig-align="center" width="500"}
+
+<br> <br>
+
+::: notes
+**Say** (about 0.2 min). Second claim: it is better to measure than to estimate.
+:::
+
+## Creatinine-based equations get the average right and the individual patient wrong in critical illness
+
+![](figures/gfr_estimates_baptista.png){fig-align="center" width="980"}
+
+::: aside
+Redrawn from [@baptista2014]: Fig. 3 medians digitised from the published chart (about 0.3 mL/min resolution), Fig. 2 values as printed. Inulin reference: [@carlier2015]. Cystatin C: [@barreto2023; @hanna2023]
+:::
+
+::: notes
+**Say** (about 1.5 min). This is Baptista's ICU cohort, redrawn: 54 patients with a normal creatinine and more than 600 paired eight-hour urine collections.
+
+On average the equations were right: mean measured clearance 135.5, Cockcroft-Gault 135.7. In the individual patient they were not; the correlation was 0.2. And the error had a direction. They underestimated when true clearance was high and overestimated when it was low, so they fail in both of the patients we worry about: the augmented-clearance patient and the patient with kidney injury.
+
+Measured urinary creatinine clearance and cystatin C do better. I present them as better, not as the answer.
+
+Transition: liver disease makes this worse.
+
+**Background and if asked.** Baptista 2014 (54 ICU patients with normal creatinine, 644 paired 8-h urinary clearances; 12 nested cut-off subgroups): no difference in means (8-h CrCl 135.5 vs CG 135.7), but R = 0.2 and all equations underestimated when measured CrCl \>120 and overestimated when \<120. Carlier 2015 (inulin reference, n = 68): creatinine equations biased and imprecise; measured urinary CrCl overestimated GFR; cystatin C equations unbiased but still imprecise. Barreto 2023: eGFRcr-cysC was the best predictor of cefepime clearance (n = 120). Hanna 2023 (n = 1,869 cancer patients): eGFRcys \>30% lower than eGFRcr in 29%; vancomycin \>30 mg/L 24% vs 9%, adjusted OR 2.59 (1.08-7.03). Present measured CrCl and cystatin C as better, not as the answer.
+:::
+
+## Four in ten ICU patients have augmented renal clearance, which predicts sub-MIC β-lactam troughs
+
+![](figures/arc_prevalence_exposure.png){fig-align="center" width="950"}
+
+::: aside
+Prevalence: [@hefny2022; @udy2014]. Exposure: [@udy2012; @abdulla2020; @wong2018]. Outcome with high-dose continuous infusion: [@carrie2018]
+:::
+
+::: notes
+**Say** (about 1.5 min). Augmented renal clearance is a creatinine clearance above about 130, and it is present in roughly four in ten ICU patients: young, trauma, sepsis after resuscitation.
+
+The exposure data are consistent. In Udy's cohort, patients above 130 mostly had β-lactam troughs below the MIC. EXPAT and Wong 2018 found the same: high eGFR is a risk factor for not reaching target, about 2.5 times the odds.
+
+This is the patient a creatinine-based estimate cannot see, because the creatinine is already 'normal'. Carrié 2018 shows that high-dose continuous infusion largely fixes it.
+
+Transition: now the opposite extreme, patients on renal replacement therapy.
+
+**Background and if asked.** Udy 2012 (n = 52): trough \>= MIC in only 58% overall; CrCl \>= 130 associated with trough \< MIC in 82% and \< 4x MIC in 72% (subgroup size not in the abstract). Abdulla 2020 (EXPAT, n = 147): 63.3% attained 100% fT\>MIC(ECOFF); eGFR \>= 90 was a risk factor for non-attainment. Wong 2018: ARC raised the odds of missing 100% fT\>MIC (OR 2.47). Carrie 2018: with high-dose continuous infusion the underdosing rate was 12%.
+:::
+
+
+## In cirrhosis, every GFR equation overestimates once the true value falls below 60 — by 10 to 22 mL/min
+
+![](figures/cirrhosis_gfr_bias.png){fig-align="center" width="950"}
+
+::: aside
+Meta-analysis: [@singapura2021] (25 studies, 4,565 patients; the \<60 subset is 6 studies, 467 patients). Consensus definitions of HRS-AKI: [@nadim2024]
+:::
+
+::: notes
+**Say** (about 1.5 min). In cirrhosis, muscle mass is low and creatinine production falls, so creatinine overstates kidney function.
+
+This meta-analysis, 25 studies and over 4,500 patients, looked at the subgroup that matters: true GFR below 60. Every equation overestimated, by 10 to 22 mL/min. Put it at the bedside: a true GFR of 30 is reported as 40 to 52, depending on the equation. That is the number a nomogram uses to choose a vancomycin or aminoglycoside dose, and it is how narrow-index drugs get overdosed in cirrhosis.
+
+Practical line: in decompensated cirrhosis with suspected kidney dysfunction, measure with a timed urine collection or cystatin C, and use the HRS-AKI definitions from the 2024 consensus.
+
+Transition: the error also runs the other way.
+
+**Background and if asked.** The liver counterpart of the creatinine-equation slide in this section, and the place where narrow-index drugs get overdosed. Singapura 2021: across all levels of GFR, creatinine-based equations overestimate (SMD 0.51), cystatin C-based equations underestimate (SMD -0.3), and the combined creatinine-cystatin C equation is least biased (-3.6 mL/min/1.73 m2) but imprecise. The clinically important subset is measured GFR below 60, where decisions about dosing and about simultaneous liver-kidney transplantation are made: every equation overestimated, pooled +21.7 (17.7-25.7). The least biased were CKD-EPI cystatin C +10.3 and GRAIL +12.6, but GRAIL was evaluated in a single study and the confidence intervals overlap, so do not present any equation as the solution. Say the consequence aloud: a true GFR of 30 is reported as 40 to 52 depending on the equation, and that is the number a nomogram or a pharmacy system uses to pick an aminoglycoside or vancomycin dose. Ascites alone adds about +8.3. Practical line: in decompensated cirrhosis with suspected kidney dysfunction, measure - urinary creatinine clearance or cystatin C - rather than trusting a creatinine equation, and use HRS-AKI terminology from the 2024 ADQI-ICA consensus.
+:::
+
+
+## During RRT, urine output and RRT intensity set the dose
+
+![](figures/rrt_meropenem_nomogram.png){fig-align="center" height="560"}
+
+::: aside
+Redrawn from [@roberts2025], Table 2 (open access, CC BY): doses transcribed, merged cells expanded to the intensities they cover. Observational PK data: [@roberts2021]. Vancomycin equivalent: [@ulldemolins2026]
+:::
+
+::: notes
+**Say** (about 2 min). This is the SMARRT nomogram for meropenem: 300 patients on renal replacement in 22 ICUs, redrawn from Roberts 2025.
+
+Read the grid. Only two things change the dose: urine output and RRT intensity, and they only matter when you aim at the higher target. For the standard target, 1 to 1.5 grams a day by continuous infusion is enough in every cell. For the higher target you need 2 grams if the patient is anuric, 3 grams once urine output returns.
+
+The red line is the message. The median dose actually prescribed in this cohort was 3 grams a day, and nearly one in five patients had troughs above 20 mg/L. On RRT the risk has inverted: these patients are more often overexposed than underexposed.
+
+Transition: for the newer agents, the same idea is now written into the labels.
+
+**Background and if asked.** SMARRT, 300 patients, 22 ICUs, 12 countries; population PK models externally validated (mean prediction error -5.2% for meropenem), then Monte Carlo simulation. Read the grid: only two variables move the dose - urine output and RRT intensity - and only when you aim at the higher target. For the standard target (unbound steady state \>= 2 mg/L, i.e. 100% fT\>MIC and 4xMIC for Enterobacterales) the answer is 1-1.5 g/day by continuous infusion in EVERY cell. The higher target (\>= 4-8 mg/L, empirical or 4xMIC for Pseudomonas) needs 2 g if anuric on CRRT, 3 g once urine output reaches 500 mL/24 h or SLED is long and intense, up to 3-4 g. All after a 1 g loading dose over 30 min; all as continuous infusion, which in every simulated scenario reached target with a LOWER daily dose than short infusion. The message for an ICU audience is the red line: the median dose actually prescribed in this cohort was 3 g/day, 18.5% had troughs above 20 mg/L and 1.5% above the 45 mg/L toxicity threshold, while only 1.3% were below the breakpoint. On RRT the risk has inverted - these patients are over-exposed, not under-exposed. Caveats: observational PK, no clinical outcomes, and the authors note the toxicity thresholds come from retrospective data. The piperacillin/tazobactam nomogram is Table 3 of the same paper (6 g/0.725 g-8 g/1 g per day CI standard; up to 16/2 g for the higher target). Earlier SMARRT report (Roberts 2021) gives the trough distributions: failure to reach the lower target in 4% meropenem, 4% piperacillin, 55% vancomycin; the higher target in 26%, 36% and 72%.
+:::
+
+## On CRRT the effluent flow rate replaces the creatinine clearance: newer labels now dose by it
+
+![](figures/crrt_effluent_dosing.png){fig-align="center" width="1000"}
+
+::: aside
+Label tables: [@fda_fetroja2026; @ema_emblaveo2026]. Derivation and validation: [@wenzler2022; @fouad2024]. Ex vivo proposals, not labelled: [@abouelhassan2025; @fouad2025]. Sieving coefficients: [@mcgrath2025]
+:::
+
+::: notes
+**Say** (about 2 min). On CRRT, the filter is the kidney, and its clearance is easy to work out: the effluent flow rate times the sieving coefficient. The panel on the right shows that for β-lactams the sieving coefficient is close to 1. They pass the filter freely. Micafungin, at the bottom, is more than 99% bound and is barely removed.
+
+So the effluent rate is the creatinine clearance on CRRT. The cefiderocol label was the first to dose by it: four bands, from 1.5 grams every 12 hours at 2 L/h or less up to 2 grams every 8 hours above 4 L/h. That top band is the full normal dose. A prospective study in 14 patients confirmed that these doses reach target.
+
+Aztreonam-avibactam: an IDSA panel this month said there are no labelled CRRT doses. That is true for the US label, but the European label already has a CRRT table: a loading dose, then 0.9 grams every 8 hours at 1 to 2 L/h, or 1 gram every 6 hours at 3 to 5 L/h. Note the gap between 2 and 3 L/h. Sulbactam-durlobactam and cefepime-taniborbactam have ex vivo proposals that work the same way.
+
+The point is the shape: the dose rises with the effluent rate, back toward the normal dose. A patient on high-flow CRRT does not have 'kidney failure' in the pharmacokinetic sense.
+
+Transition: how to apply this at the bedside.
+
+**Background and if asked.** The previous slide said RRT intensity sets the dose; this is the same idea made operational. For a freely filtered drug the filter's clearance is the sieving (CVVH) or saturation (CVVHD) coefficient times the effluent rate, and the coefficient is close to the unbound fraction. Every ex vivo study from the Hartford group finds the same thing: effluent rate is the main driver, and mode, filter type and dilution point barely move the dose. Cefiderocol was the first label to say so: in vitro CRRT clearance 0.497 + 0.655 x effluent (L/h), mean coefficient 0.90, and four dose bands from 1.5 g q12h at 2 L/h or less to 2 g q8h at 4.1 L/h or more, chosen to reproduce the exposure of 2 g q8h without CRRT. Fouad 2024 checked it prospectively in 14 CVVHDF patients at 2.08-5.06 L/h: all reached 100% fT\>MIC up to 8 mg/L, daily AUC 1444 mg.h/L, as in phase 3. Effluent means everything that leaves the circuit: ultrafiltrate in CVVH, dialysate in CVVHD, both in CVVHDF, including net fluid removal.
+
+Aztreonam-avibactam: on the panel, Shields said there are no labelled CRRT doses and described ex vivo data from IDWeek (0.9 g q8h at 3 L/h or less, 1 g q6h above, loading dose still needed). That is true of the US label (revised 6/2026), but the EU SmPC already has a CRRT table built on ex vivo work: 1-2 L/h, loading 1.35/0.45 g then 0.675/0.225 g q8h (0.9 g combined, the panel's number); 3-5 L/h, loading 2/0.67 g then 0.75/0.25 g q6h (1 g combined). The SmPC leaves 2-3 L/h uncovered, and the panel put the cut-off at 3 L/h; in that gap, take the higher band. Sulbactam-durlobactam (1 g/1 g q8h below 3 L/h, q6h at 3-5) and cefepime-taniborbactam (1 g/0.25 g q8h below 3.5 L/h, 2 g/0.5 g q8h at 3.5 or more) are ex vivo proposals, not label text.
+
+If asked why meropenem in SMARRT barely moved with intensity: at the standard target the dose was 1-1.5 g/day in every cell; the effluent signal appears at the higher target, and meropenem keeps meaningful non-renal clearance. The relationship is the same; the margin is wider. Micafungin is the counter-example: coefficient below 0.01, so no CRRT adjustment.
+:::
+
+## At the bedside: load in full, dose the effluent you deliver, round up, and re-dose when CRRT changes
+
+<br>
+
+- **Give the full loading dose.** The loading dose depends on volume, not clearance; aztreonam-avibactam keeps its loading dose on CRRT
+- **Dose the effluent actually delivered**, not the prescription: circuit clotting, downtime and transport lower it
+- **Between two bands, round up.** β-lactams have a wide therapeutic index; variable exposure on CRRT is a risk for failure and resistance
+- **Re-dose whenever the circuit changes**: new flow rate, CRRT stopped, or switch to intermittent dialysis
+- **Watch the urine.** Residual function adds to clearance, and AKI can resolve quickly after resuscitation
+- **Measure where you can**: TDM for narrow-index drugs, and β-lactams on high-flow CRRT
+
+::: aside
+Expert panel: [@contagion2026]. Label caveats on residual function: [@fda_fetroja2026; @ema_emblaveo2026]. Over-exposure on RRT: [@roberts2025]
+:::
+
+::: notes
+**Say** (about 1.5 min). Six practical rules.
+
+One: give the full loading dose. It depends on the volume of distribution, not on clearance.
+
+Two: dose for the effluent actually delivered. Filters clot, circuits stop for scans, and the delivered dose is often lower than prescribed.
+
+Three: between two bands, round up. β-lactams have a wide margin, and variable exposure on CRRT risks both failure and resistance.
+
+Four: re-dose whenever the circuit changes: a new flow rate, CRRT stopped, or a switch to intermittent dialysis.
+
+Five: watch the urine. Residual kidney function adds to clearance, and kidney injury can resolve quickly once the patient is resuscitated.
+
+Six: measure where you can.
+
+These are the IDSA panel's points, and as their pharmacist colleagues said, this is where you call your ICU pharmacist. The balance, from the previous slide: rounding up is for the first days and for wide-margin drugs. After several days on RRT the risk shifts to overexposure.
+
+Transition: which brings us to measuring drug concentrations.
+
+**Background and if asked.** These points come from the Contagion Live IDSA 2026 panel (episode 7). Shields: CRRT is a moving target - patients go on and off, the flow rate changes - and when between two regimens they always round up, because CRRT is a risk factor for resistance and failure and these are safe drugs. Pogue: in early AKI, aggressive resuscitation can reverse kidney injury quickly, so get the first window right and pull back later if function stays depressed; cefiderocol also has a labelled dose for augmented clearance (2 g q6h at CrCl 120 or more). Haidar: clinicians should defer to the ICU pharmacist on these doses. Both labels say their CRRT doses are initial doses assuming no residual renal function, to be tailored as residual function changes. The balance is the previous SMARRT slide: rounding up is for wide-index β-lactams in the first window; patients on RRT for days are more often over-exposed than under-exposed, and cefepime is the exception where that matters. The "delivered effluent" point is my addition, not the panel's.
+:::
+
+## TDM and model-informed precision dosing (MIPD)
+
+<br> <br>
+
+![](antibiotic-dosing-workflow-single-tdm-fixed.png){fig-align="center"}
+
+::: notes
+**Say** (about 1 min). This is how model-informed precision dosing works, in three steps.
+
+Left: start from a population pharmacokinetic model and the patient's covariates, such as weight and kidney function, and simulate an initial dose. The thin lines show how wide the prediction is before you know anything about this patient.
+
+Middle: measure a concentration. Here the measured point sits well below what the model expected.
+
+Right: a Bayesian update combines the model with that measurement, estimates this patient's own clearance, and you adjust the dose at the dashed line, bringing them back into the target range.
+
+It is the logic of the whole section: replace an estimate with a measurement. The question is whether it changes outcomes.
+:::
+
+## TDM-guided dosing raised target attainment in two of three randomised trials, but did not improve clinical outcomes
+
+![](figures/tdm_rct_target_attainment.png){fig-align="center" width="950"}
+
+::: aside
+Published trial percentages: [@hagel2022; @ewoldt2022; @roggeveen2022]. Meta-analysis: [@paimangalore2022]. Guideline: [@prescott2026]
+:::
+
+::: notes
+**Say** (about 1.5 min). Three randomised trials. Compare the arms within each trial, because each used a different target.
+
+TARGET, with piperacillin-tazobactam, more than doubled target attainment, from 15 to 37%. Right Dose, Right Now, ciprofloxacin only, went from 3% to 69%. DOLPHIN, on day 3, did not change attainment at all.
+
+None of them improved a clinical outcome: no difference in SOFA score, ICU stay or other clinical endpoints. Surviving Sepsis 2026 suggests TDM case by case, a conditional recommendation on very low certainty evidence.
+
+My reading: exposure changed but outcome did not, so either the targets, the timing or the populations were wrong. Day 3 is late for a septic patient. The candidates for benefit are the groups we just discussed: augmented clearance, RRT, highly bound drugs, toxicity risk. And note one more problem, which is section 3: most of these trials measured total, not unbound, concentrations.
+
+Transition: now the liver.
+
+**Background and if asked.** Measuring is necessary but, so far, not sufficient. Targets differ between trials; compare arms within a trial. TARGET: 14.6% to 37.3%, SOFA unchanged. Right Dose, Right Now: ciprofloxacin 3% to 69%; attainment did not improve for vancomycin, meropenem or ceftriaxone; clinical endpoints unchanged. DOLPHIN: 59.5% vs 60.4% at day 3; ICU stay IRR 1.16 (0.96-1.41). Surviving Sepsis 2026: TDM suggested case by case (conditional, very low certainty). Exposure changed but outcome did not, so either the targets, the timing (day 3 is late) or the populations were wrong. Candidates for benefit: augmented clearance, RRT, highly bound drugs, toxicity risk. And one more reason, which is section 3: most of these trials measured TOTAL concentrations.
+:::
+
+## Few antimicrobials carry a hepatic dose adjustment; <br> for β-lactams, kidney function and albumin matter more
+
+![](figures/hepatic_adjustment_table.png){fig-align="center" width="980"}
+
+::: aside
+Reviews: [@halilovic2014; @verbeeck2008]. Systematic review in cirrhosis: [@comce2024]. Label cells: current US prescribing information of each drug (verify before presenting)
+:::
+
+::: notes
+**Say** (about 1 min). Few antimicrobials have a hepatic dose adjustment in their labels, and this table shows how short the list is: tigecycline, metronidazole, voriconazole and caspofungin, each tied to a Child-Pugh class.
+
+For the β-lactams, aminoglycosides and vancomycin, there is no liver adjustment at all. Kidney function, distribution volume and albumin set the dose. Even ceftriaxone, with substantial biliary excretion, is adjusted only when liver and kidney fail together.
+
+The underlying problem: there is no endogenous marker of hepatic drug clearance, and Child-Pugh was built to predict surgical mortality, not drug exposure.
+
+Transition: what liver failure does change is the volume.
+
+**Background and if asked.** Halilovic & Heintz 2014 reviewed 22 antibiotics with hepatic or mixed renal-hepatobiliary clearance and found the data sparse; many studies predate routine Child-Pugh classification. Verbeeck 2008: no endogenous marker of hepatic clearance exists; Child-Pugh was built to predict surgical mortality, not drug exposure. Comce 2024 (ceftriaxone, gentamicin, meropenem, vancomycin): alterations in AUC and clearance were found, but the evidence does not support specific dosing recommendations. The point of the table is how short the blue column is. CHECK each label cell against the current PI/SmPC before presenting.
+:::
+
+## Liver failure enlarges the distribution volume, <br> so first-day β-lactam exposure falls short
+
+![](figures/aclf_day1_pta.png){fig-align="center" width="950"}
+
+::: aside
+ACLF on CVVHD: [@grensemann2020]. Decompensated cirrhosis: [@bastida2020]. Outcome cohort: [@bartoletti2019]
+:::
+
+::: notes
+**Say** (about 1.5 min). This slide carries the loading-dose message.
+
+In acute-on-chronic liver failure, ascites and fluid enlarge the distribution volume. Grensemann studied meropenem in patients on continuous haemodialysis, with and without ACLF. With 1 gram every 8 hours as a short infusion, only 18% of ACLF patients reached the target on day 1. A 2-gram loading dose followed by prolonged infusion brought that above 90%.
+
+Bartoletti's observational cohort in cirrhosis found lower 30-day mortality with continuous or extended infusion.
+
+For our patient, Child-Pugh B with ascites and low albumin: a full loading dose, whatever the creatinine says.
+
+Transition: the second liver trap is the Child-Pugh score itself.
+
+**Background and if asked.** This slide carries the loading-dose message. Grensemann 2020: 19 patients on continuous haemodialysis, 8 with ACLF; peripheral volume 38.6 vs 19.7 L (P = 0.05); Monte Carlo simulation from a small cohort. Day-1 PTA for 100% fT \> 8 mg/L: 18% vs 48% with 1 g q8h short infusion; 94% vs 91% with a 2 g loading dose plus 1 g q8h prolonged infusion. Bastida 2020 (n = 54): ACLF affected V; creatinine clearance and MELD affected clearance. Bartoletti 2019 (n = 119, observational): continuous/extended infusion 30-day mortality 16% vs 36%; adjusted HR 0.41. Our patient: Child-Pugh B with ascites and low albumin, so a full loading dose regardless of the creatinine.
+:::
+
+## Do not reduce caspofungin for a Child-Pugh B score driven by hypoalbuminaemia, not by cirrhosis
+
+![](figures/child_pugh_caspofungin.png){fig-align="center" width="950"}
+
+::: aside
+ICU cohort: [@kurland2019]. Population PK and simulated regimens: [@martial2016]. Both authors' explicit recommendation, not our inference
+:::
+
+::: notes
+**Say** (about 2 min). The caspofungin label says: Child-Pugh B, cut the maintenance dose from 50 to 35 mg.
+
+The trap: in a septic ICU patient, albumin, bilirubin, INR and fluid all move for reasons unrelated to cirrhosis, so the score reads B. In Kurland's cohort that was 40 of 46 patients.
+
+Left panel: in those patients, the score had no relationship with caspofungin exposure. Albumin did, and in the opposite direction to the label: low albumin went with LOW exposure, not high.
+
+Right panel is Martial's own simulation: at an MIC of 0.125, the licensed dose reached target in 47% of patients, and the label's Child-Pugh B reduction in 14%.
+
+Both groups state the recommendation themselves: do not reduce caspofungin in critically ill patients without cirrhosis when Child-Pugh B is driven by hypoalbuminaemia. Genuine cirrhosis is still a reason to follow the label.
+
+Transition: albumin has come up three times now. That is the third claim.
+
+**Background and if asked.** The trap: Child-Pugh was built from albumin, bilirubin, INR, ascites and encephalopathy to predict surgical mortality in cirrhosis. In a septic ICU patient all five move for reasons that have nothing to do with cirrhosis, so the score reads B - in Kurland 2019, 40 of 46 patients - and the label then tells you to cut the maintenance dose from 50 to 35 mg. Left panel: in those same patients the score did not correlate with AUC(0-24) at steady state (r = 0.03, P = 0.84), with clearance (r = -0.07) or with volume (r = 0.19), while albumin did (r = 0.45, P = 0.005) and in the direction that matters - LOW albumin went with LOW exposure. So the one component of the score that does track exposure points the opposite way to the label. Right panel is Martial 2016's own Monte Carlo simulation, not ours: at MIC 0.125 the licensed 70/50-70 regimen attained target in 47%, and the label's Child-Pugh B reduction to 70/35 in 14%, with median day-14 AUC falling from 105 to 65 mg.h/L. At MIC 0.03 every regimen reached 100%, so this only bites for the less susceptible isolates. Say the recommendation as the authors wrote it. Kurland: the caspofungin dose should not be reduced in critically ill patients in the absence of cirrhosis, and they advise against using the Child-Pugh score at all in trauma- or sepsis-induced liver injury. Martial: do not reduce the maintenance dose in non-cirrhotic ICU patients when the Child-Pugh B classification is driven by hypoalbuminaemia, and a 70 mg maintenance dose gives over 90% attainment up to MIC 0.125. Caveats to concede: 46 and 21 patients, a preclinical PK/PD target, and genuine cirrhosis is still a reason to follow the label.
+:::
+
+# 3 · Protein binding is not a constant {background-color="#b20e10"}
+
+![](figures/antibiotic-albumin-binding-icon.png){fig-align="center" width="600"}
+
+::: notes
+**Say** (about 0.2 min). Third claim: protein binding is not a constant.
+:::
+
+## The complexity of protein binding
+
+<br>
+
+![](figures/antimicrobial-protein-binding.png){fig-align="center"}
+
+::: notes
+**Say** (about 1 min). A reminder of why binding matters. Only the unbound drug is active. It is unbound drug that distributes into tissue, reaches the bacteria and is filtered by the kidney.
+
+Sepsis lowers albumin through capillary leak and reduced synthesis, so the unbound fraction rises. Changing kidney and liver function then alter how fast that unbound drug is cleared. The curve at bottom right is conceptual: the same dose can give very different unbound exposure over time, depending on the drug and the patient.
+
+We usually treat the unbound fraction as a fixed number from the label. The next slides show what happens when it is not.
+:::
+
+## In ICU patients, protein binding spans up to tenfold around the textbook value
+
+![](figures/unbound_fraction_range.png){fig-align="center" width="950"}
+
+::: aside
+Published summary statistics. Ceftriaxone: [@schleibinger2015; @wong2013]. Flucloxacillin: [@wallenburg2021; @moser2021]. Ertapenem: [@liebchen2014]
+:::
+
+::: notes
+**Say** (about 1.5 min). Three highly bound drugs, measured in ICU patients.
+
+Ceftriaxone: the textbook says 4 to 17% unbound. In Schleibinger's ICU patients the median was 33%, with an interquartile range of 20 to 45%.
+
+Flucloxacillin: TDM services often assume 5%. In two ICU and bacteraemia cohorts, measured values ranged from almost nothing to over 60%.
+
+Ertapenem: about 20% unbound in healthy volunteers with the same assay; 31 to 54% in ICU patients.
+
+The direction is not always the same across cohorts and assays. What is consistent is that it cannot be predicted from the label.
+
+Transition: why does that matter when we measure concentrations?
+
+**Background and if asked.** Section image. Bars mix IQR and range because that is what each paper reports. The assay matters as well: unbound fraction by ultrafiltration depends on pH and temperature (Kratzer 2014; Liebchen 2014), and Wong 2013 found that published binding values OVER-predicted unbound ceftriaxone and flucloxacillin in their cohort. Direction differs between cohorts and assays; unpredictability is the consistent finding.
+:::
+
+## For the same measured total concentration, a fixed unbound fraction can misclassify target attainment
+
+![](figures/total_to_free_trough.png){fig-align="center" width="900"}
+
+::: aside
+Arithmetic on published values: [@schleibinger2015; @gijsen2021]. Bias in population target-attainment estimates: [@toutain2023]. Band assumes concentration-independent binding; ceftriaxone binding is saturable [@heffernan2022]
+:::
+
+::: notes
+**Say** (about 1.5 min). Because most laboratories measure total drug and then convert it.
+
+Take a ceftriaxone total trough of 20 mg/L. If you assume the textbook 10% unbound, the free trough is 2 mg/L, below a 4 mg/L target, and you would increase the dose. Using the binding actually measured in ICU patients, the free trough is about 6.6 mg/L, well above target. Same blood sample, opposite decision.
+
+Toutain showed that scaling totals by a single unbound fraction biases target-attainment estimates. And because ceftriaxone binding is saturable, the real spread at high concentrations is even wider than this band.
+
+This is the angle of the talk I would most like you to take home: a TDM result is only as good as the unbound fraction used to interpret it.
+
+Transition: is there outcome evidence that hypoalbuminaemia matters?
+
+**Background and if asked.** The original angle of the talk. At a total trough of 20 mg/L the assumed 10% gives 2.0 mg/L free (below a 4 mg/L target); the ICU-measured fraction gives 6.6 mg/L (IQR 4.0-8.9). Toutain 2023: scaling total concentrations by a single fu biases PTA and underestimates the PK/PD cutoff, because total concentrations are more variable than free ones. Heffernan 2022: albumin \<= 20 g/L lowered ceftriaxone PTA by up to 20%; binding is saturable, so the band understates the spread at high totals. Jager 2020: flucloxacillin binding is non-linear; dose on unbound concentrations.
+:::
+
+## Hypoalbuminaemia linked to failure of ertapenem and ceftriaxone
+
+![](figures/hypoalbuminaemia_outcomes.png){fig-align="center" height="560"}
+
+::: aside
+Adjusted estimates: [@zusman2015; @baalbaki2022; @shah2025; @shah2026]. Crude cohorts: [@steere2023; @arensman2024; @gavaghan2022; @chung2026]; drug comparison [@vandorf2024]. Review: [@acbo2025]. Guidance: [@idsa2024]
+:::
+
+::: notes
+**Say** (about 2 min). Yes, consistently in one direction, and almost all of it confounded.
+
+Top panel, adjusted estimates. Hypoalbuminaemia goes with worse outcomes with ertapenem, odds ratio 4.6, and with ceftriaxone, about 4. The key row is the blue square: in the same Zusman cohort, with the low-binding carbapenems imipenem and meropenem, there was no association. That within-cohort control is the strongest evidence that binding, not just severity, is involved.
+
+Bottom panel: smaller cohorts without adjustment, all pointing the same way.
+
+The caveat: albumin is one of the strongest prognostic markers in medicine, so every one of these studies compares sick with sicker. Cefazolin, which is less bound and given every 8 hours, shows a similar signal. And not one outcome study measured unbound drug.
+
+Transition: the mechanism explains why the signal concentrates in the once-daily, highly bound drugs.
+
+**Background and if asked.** Answer to the question "is there outcome evidence?": yes, consistently in one direction, and almost all of it confounded. Albumin is one of the strongest prognostic markers in hospital medicine, so every cohort compares sick with sicker. Zusman 2015 is the exception that proves the point: prospective, 279 patients, the association between hypoalbuminaemia and 30-day death was OR 4.6 (2.1-10.1) with ertapenem and 1.2 (0.5-2.7) with imipenem or meropenem in the same cohort (P = 0.02 for the interaction). That design has not been repeated. Against it: Shah 2026 finds the same slower sterilisation with cefazolin, which is less bound and given q8h; Moser 2021 (measured unbound flucloxacillin) found the deaths among patients with HIGH free concentrations (14.8 vs 1.7 mg/L). Both findings fit the mechanism on the next slide: the average unbound exposure is preserved, the trough is not, so the signal concentrates in the once-daily highly bound drugs and fades with shorter intervals and with lower-bound agents. Note that every study here is a total-concentration study - no outcome study measured unbound drug, which is the study still to be done. Full table: hypoalbuminaemia_outcomes_evidence_table.md in the repo.
+:::
+
+## Low albumin empties the trough and leaves the average: <br>shorten the interval or raise the dose
+
+![](figures/binding_trough_mechanism.png){fig-align="center" width="980"}
+
+::: aside
+Mechanistic simulation, not data. Structural premise — unbound intrinsic clearance is unchanged by binding — from [@benet2002; @gandia2023]; ICU unbound fractions [@tjollyn2018]. Clinical corollaries: 2 g ceftriaxone in hypoalbuminaemia [@ackerman2020]; meropenem preferred over ertapenem [@idsa2024]
+:::
+
+::: notes
+**Say** (about 2.5 min). This is a simulation, but the core of it is algebra, not assumption.
+
+For a highly bound, low-extraction drug like ertapenem, when albumin falls, the unbound fraction rises and clearance rises by the same factor. So the unbound AUC, the average exposure, does not change. In the simulation it is identical whatever the albumin.
+
+What changes is the shape. The unbound concentration falls faster, and the whole loss lands on the trough. At 1 gram once daily, the unbound trough falls five-fold and time above MIC drops from 62% to 48%.
+
+Right panel, the actionable part: the same gram a day given five ways. As the interval shortens, the albumin penalty shrinks, and with continuous infusion it disappears, because there is no trough left to lose.
+
+Three consequences. This is why hypoalbuminaemia hurts once-daily ertapenem and ceftriaxone. It is why moving ceftriaxone from 1 to 2 grams removed the excess failure in Ackerman's hypoalbuminaemic patients. And it is why IDSA prefers meropenem over ertapenem in hypoalbuminaemic critically ill patients.
+
+Transition: so can we simply correct for albumin, as we do for phenytoin?
+
+**Background and if asked.** This is the pharmacology behind the cohorts on the previous slide, and it is worth stating as an identity rather than an opinion. For a restrictively cleared, low-extraction drug the unbound intrinsic clearance belongs to the kidney, not to the albumin. So when binding falls, clearance rises by exactly the same factor as the unbound fraction, and the unbound AUC - dose divided by unbound intrinsic clearance - does not move at all. In the simulation it is 36.1 mg.h/L and an average of 1.50 mg/L in every arm, identical to three figures, whatever the albumin and whatever the interval. Nothing is lost on average.
+
+What does move is the volume, which also rises with the unbound fraction, so the unbound curve decays faster: half-life 4.0 h becomes 2.7 h. The whole loss lands on the trough. At 1 g once daily the unbound trough falls five-fold, 0.10 to 0.02 mg/L, and fT\>MIC falls from 62% to 48%.
+
+The right-hand panel is the actionable part. The same gram a day, given five ways: as the interval shortens the albumin penalty shrinks - trough ratio 0.19 at q24h, 0.50 at q12h, 0.66 at q8h, 0.75 at q6h - and at continuous infusion it is exactly 1.0, the two points sit on top of each other, because with no trough there is nothing left for binding to take. fT\>MIC goes from 62/48% at q24h to 100/100% at q6h and on continuous infusion.
+
+Say the three clinical consequences. One: this is why hypoalbuminaemia is a problem for the once-daily highly bound drugs, ertapenem 1 g and ceftriaxone 1 g, and much less for anything given six-hourly or by infusion. Two: Ackerman 2020 is the mechanism confirmed - going from 1 g to 2 g of ceftriaxone removed the excess failure in the hypoalbuminaemic subgroup, 30.4% down to 9.7%. Three: IDSA 2024 prefers meropenem over ertapenem in hypoalbuminaemic critically ill patients on exactly this reasoning.
+
+And the honest gap, which belongs on this slide rather than buried: no outcome study has measured unbound drug. Every cohort on the previous slide inferred the mechanism you have just seen simulated. That is the study still to be done.
+
+If challenged: one deterministic patient, parameters chosen so that the normal-albumin case reproduces ertapenem's textbook 4 h half-life; the 5% to 15% shift in unbound fraction is within the ICU range on the earlier slide. The identity - unbound AUC independent of binding - is not a parameter choice, it is algebra, and it is the only part of the figure you need to defend.
+:::
+
+## An albumin correction of the phenytoin type fails for β-lactams, and performs poorly even for phenytoin in the ICU
+
+![](figures/albumin_correction.png){fig-align="center" width="950"}
+
+::: aside
+β-lactams: [@wong2013]; a population-specific saturable-binding model does predict free ceftriaxone: [@gijsen2021]. Phenytoin: [@kiang2016; @cheng2016; @parikh2018]; mechanistic non-linear model: [@terheine2019]
+:::
+
+::: notes
+**Say** (about 1.5 min). The question every pharmacist asks: why not a Sheiner-Tozer-type correction?
+
+Left: in ICU patients, unbound concentrations predicted from published binding were wrong by up to 83% for ceftriaxone and 57% for flucloxacillin. Those two have saturable binding, so total does not predict unbound at all.
+
+Right: even phenytoin, the textbook case, fails in the ICU. Albumin alone explained 9% of the variation in free phenytoin, and all four correction equations performed poorly.
+
+What does work is a binding model built in the right population, using both albumin and concentration. That is model-informed dosing, not a bedside formula. For highly bound drugs in hypoalbuminaemic ICU patients: measure unbound drug, or use a validated model. Do not divide by a textbook fraction.
+
+Transition: let me pull it together on one timeline.
+
+**Background and if asked.** The question every pharmacist asks: why not a Sheiner-Tozer correction, as taught for phenytoin? Three answers. (1) The equation assumes linear binding to one site with albumin as the only variable. Wong 2013 (ICU, 7 β-lactams): unbound concentrations predicted from published binding were biased by +83.3% for ceftriaxone, +56.8% for flucloxacillin, +25% for benzylpenicillin and -12.1% for meropenem; total and unbound were linearly related for every drug EXCEPT ceftriaxone and flucloxacillin, whose binding is saturable. (2) Even the textbook case fails in our patients: Cheng 2016 found albumin explained 9% and total phenytoin 53% of the variance in free phenytoin, and all equations performed poorly in critical care; Parikh 2018 tested four equations in a medical ICU, R² \< 0.4 for all, biased and imprecise. ter Heine 2019 showed phenytoin binding itself is concentration-dependent; a mechanistic non-linear model beat Winter-Tozer in 4 of 5 external datasets. (3) What does work is a binding model built in the right population with albumin AND concentration as covariates (Gijsen 2021 for ceftriaxone) - that is model-informed dosing, not a bedside formula. Practical message: for highly bound drugs in hypoalbuminaemic ICU patients, measure the unbound concentration or use a validated saturable-binding model; do not divide by a textbook fraction and do not apply a Sheiner-Tozer-style correction. Antifungals: voriconazole (\~58% bound) and posaconazole (\~98%) have the same problem and even fewer data.
+:::
+
+## In the first 48 hours dose for the infection; after 48 hours dose for the measured organ function
+
+![](figures/dosing_timeline.png){fig-align="center" width="980"}
+
+::: notes
+**Say** (about 1.5 min). This is the whole talk on one timeline.
+
+From 0 to 48 hours, dose for the infection: a full loading dose, set by volume, not by the kidney; an unreduced maintenance dose of a wide-index β-lactam; prolonged infusion after the load.
+
+At 48 hours, re-measure, do not estimate: urinary creatinine clearance or cystatin C, urine output, and the RRT dose and hours. Then adjust the dose up for augmented clearance or down for persistent kidney injury.
+
+From then on, re-check whenever organ function or RRT settings change.
+
+And the exception in red: narrow-index or highly bound drugs, such as vancomycin, aminoglycosides, polymyxins, flucloxacillin and ceftriaxone, are individualised from the first dose. Measure, do not assume.
+
+For our patient: 2 grams of meropenem as a load, then prolonged infusion without reduction, and a measured clearance at 48 hours.
+:::
+
+## Three claims to take home
+
+::::::::: columns
+:::: {.column width="33%"}
+::: mapcap
+**1 · Dose for the infection first.** Full loading dose, unreduced wide-index β-lactam, prolonged infusion; re-measure at 48 h.
+
+![](figures/infection-first-icon.png){fig-align="center"}
+:::
+::::
+
+:::: {.column width="33%"}
+::: mapcap
+**2 · Measure, do not estimate.** Urinary CrCl or cystatin C, urine output and RRT dose; not Cockcroft-Gault, Child-Pugh or the label table.
+
+![](figures/better-to-measure-icon-v2.png){fig-align="center"}
+:::
+::::
+
+:::: {.column width="33%"}
+::: mapcap
+**3 · Binding is not a constant.** For highly bound drugs, measure unbound drug or use a saturable-binding model; no fixed fraction, no albumin formula.
+
+![](figures/antibiotic-albumin-binding-icon.png){fig-align="center"}
+:::
+::::
+:::::::::
+
+::: notes
+**Say** (about 1 min). Three claims to take home.
+
+One: dose for the infection first. Full loading dose, unreduced wide-index β-lactam, prolonged infusion; re-measure at 48 hours.
+
+Two: measure, do not estimate. Urinary clearance or cystatin C, urine output and the RRT dose, not Cockcroft-Gault, Child-Pugh or the label table.
+
+Three: binding is not a constant. For highly bound drugs, measure unbound drug or use a saturable-binding model; no fixed fraction, no albumin formula.
+
+Thank you. I am happy to take questions.
+
+**Background and if asked.** Closing slide repeats the mapping images (assertion-evidence convention). Thank you; questions.
+:::
+
+## Backup: extended and continuous infusion are equivalent at 50% fT\>MIC; they separate only under stricter targets {visibility="uncounted"}
+
+![](figures/infusion_benefit_by_clearance.png){fig-align="center" height="540"}
+
+::: aside
+Mechanistic simulation; structural model from [@bastida2020], variability and strata assumed. Trial evidence randomised prolonged vs bolus: [@monti2023; @dulhunty2024; @abdulaziz2024; @hong2026]
+:::
+
+::: notes
+**Say.** Backup slide, only if asked whether continuous infusion beats extended infusion.
+
+Short answer: at a 50% fT\>MIC target, every prolonged regimen gets there; they only separate at the strict 100% target, and that is a trough effect. Giving the same daily dose every 6 instead of every 8 hours recovers most of the gap. The trials compared prolonged with bolus infusion, and that is the only claim the evidence supports.
+
+**Background and if asked.** Pull this up if anyone asks whether continuous infusion is really better than a 3-4 h extended infusion - many published comparisons find them equivalent, and this slide shows why. All four arms deliver the same 3 g/day; 20,000 simulated patients per cell; MIC 2 mg/L. At 50% fT\>MIC all three prolonged regimens reach 99-100% in both clearance strata: no difference. The separation appears only at 100% fT\>MIC (typical clearance 75 / 89 / 98 / 100%; high clearance 11 / 24 / 54 / 100% for q8h bolus, q8h 3-h, q6h 3-h, continuous) and is extreme at 100% fT\>4xMIC. The mechanism is the trough, not the infusion mode: meropenem's half-life is 2.3 h at typical clearance and 1.2 h at augmented clearance, so an 8-hour interval leaves nothing at the trough, and a target defined on the trough necessarily favours an infusion with no trough. At the same daily dose, moving from q8h to q6h recovers most of the gap. Conclusion to state plainly: the evidence supports PROLONGED versus bolus infusion, which is what the trials randomised; it does not support continuous over extended infusion, and this simulation should not be used to claim it.
+:::
+
+## References {.smaller visibility="uncounted"}
+
+::: {#refs}
+:::
+
+::: notes
+**Say.** Reference list; not presented. Leave it up during questions if someone wants a source.
+:::

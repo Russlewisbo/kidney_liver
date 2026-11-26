@@ -1,8 +1,13 @@
 # =============================================================================
 # Slide 4. Augmented renal clearance: prevalence and consequence.
 #   Hefny 2022 (systematic review, 70 studies): pooled ARC prevalence 39 %.
-#   Udy 2012 (n = 52 paired troughs/CrCl): trough >= MIC in 58 % overall;
-#     CrCl >= 130 mL/min/1.73 m2: trough < MIC in 82 %, < 4x MIC in 72 %.
+#   Udy 2012 (n = 52 paired troughs/CrCl): trough >= MIC in 58 % (30/52) and
+#     >= 4x MIC in 31 % (16/52) overall, i.e. 42 % and 69 % below target.
+#   The abstract's "CrCl >= 130 ... associated with trough < MIC in 82 % and
+#     < 4x MIC in 72 %" cannot both be P(below target | ARC): 82 % below MIC
+#     implies at least 82 % below 4x MIC. Those two figures are therefore NOT
+#     plotted until the denominators are checked against the full text; the
+#     panel shows the unambiguous whole-cohort values and names ARC as predictor.
 # Published summary statistics only.
 # =============================================================================
 suppressPackageStartupMessages({library(dplyr); library(ggplot2); library(patchwork)})
@@ -20,20 +25,18 @@ p1 <- ggplot(icons, aes(x, y, fill = arc)) +
         plot.title = element_text(face = "bold", color = col_navy, size = 16, hjust = 0.5),
         plot.subtitle = element_text(color = col_dark, size = 12.5, hjust = 0.5), plot.margin = margin(8, 14, 8, 8))
 
-exp <- tribble(~grp, ~metric, ~pct,
-  "All patients",       "Trough < MIC",      42,
-  "CrCl >= 130",        "Trough < MIC",      82,
-  "CrCl >= 130",        "Trough < 4 x MIC",  72) |>
-  mutate(grp = factor(grp, c("All patients", "CrCl >= 130")), metric = factor(metric, c("Trough < MIC", "Trough < 4 x MIC")))
-p2 <- ggplot(exp, aes(grp, pct, fill = metric)) +
-  geom_col(position = position_dodge2(width = 0.7, preserve = "single"), width = 0.62) +
-  geom_text(aes(label = paste0(pct, "%")), position = position_dodge2(width = 0.7, preserve = "single"), vjust = -0.4, size = 5.2, fontface = "bold", color = col_navy) +
-  scale_fill_manual(values = c("Trough < MIC" = col_blue, "Trough < 4 x MIC" = col_navy), name = NULL) +
-  scale_x_discrete(labels = c("All patients\n(n = 52)", "Measured CrCl\n>= 130 mL/min/1.73 m\u00b2")) +
+exp <- tribble(~metric, ~pct, ~frac,
+  "Trough < MIC",      42, "22/52",
+  "Trough < 4 x MIC",  69, "36/52") |>
+  mutate(metric = factor(metric, c("Trough < MIC", "Trough < 4 x MIC")))
+p2 <- ggplot(exp, aes(metric, pct, fill = metric)) +
+  geom_col(width = 0.55) +
+  geom_text(aes(label = paste0(pct, "%\n", frac)), vjust = -0.25, size = 5.2, fontface = "bold", color = col_navy, lineheight = 0.9) +
+  scale_fill_manual(values = c("Trough < MIC" = col_blue, "Trough < 4 x MIC" = col_navy), guide = "none") +
   scale_y_continuous(limits = c(0, 100), expand = c(0, 0), labels = \(x) paste0(x, "%")) +
-  labs(x = NULL, y = "Beta-lactam troughs below target", title = "Consequence: sub-MIC troughs when clearance is high",
-       subtitle = "Udy 2012, ICU patients on standard doses") +
-  base_theme(17) + theme(legend.position = "bottom", panel.grid.major.x = element_blank(),
-                         axis.text.x = element_text(size = 13.5, lineheight = 0.9))
+  labs(x = NULL, y = "Beta-lactam troughs below target", title = "Standard doses miss the target in ICU patients",
+       subtitle = "Udy 2012: 52 troughs with a paired 8-h CrCl.\nCrCl >= 130 predicted a sub-target trough (P < 0.001);\nARC: 2.5-fold odds of missing 100% fT>MIC (Wong 2018)") +
+  base_theme(17) + theme(panel.grid.major.x = element_blank(),
+                         axis.text.x = element_text(size = 14.5, color = col_navy, face = "bold"))
 p <- p1 + p2 + plot_layout(widths = c(1, 1.25))
 ggsave("figures/arc_prevalence_exposure.png", p, width = 12.5, height = 5.6, dpi = 300, bg = "white")
