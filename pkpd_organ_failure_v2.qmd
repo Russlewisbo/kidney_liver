@@ -42,7 +42,7 @@ russelledward.lewis\@unipd.it
 
 One bedside question: what dose do you give when the kidneys or the liver are failing? I will stay with the β-lactams in critically ill adults, and I will say each time whether the evidence is a randomised trial, a cohort, or my own simulation.
 
-Timing guide: about 25 to 26 minutes at the pace in these notes (roughly 3,300 spoken words at 130 words a minute, with half a minute for the clicks through the simulation), for a 30-minute slot. There are 24 numbered slides: 19 content slides, the title, three section dividers and the closing slide. If you are running late, the slides to skip are the cirrhosis GFR slide, the TDM trials slide and the CRRT effluent slide, which saves about 4 minutes; say their titles and move on. Everything cut from the longer version, the emerging-GFR survey and the model sensitivity checks are in the backup section after the closing slide.
+Timing guide: about 25 to 26 minutes at the pace in these notes (roughly 3,300 spoken words at 130 words a minute, with half a minute for the clicks through the simulation), for a 30-minute slot. There are 25 numbered slides: 19 content slides, the title, three section dividers, the "What should I do?" slide and the closing slide. If you are running late, the slides to skip are the cirrhosis GFR slide (14), the CRRT effluent slide (17) and the TDM trials slide (18), which saves about 4 minutes; say their titles and move on. Everything cut from the longer version, the emerging-GFR survey and the model sensitivity checks are in the backup section after the closing slide.
 :::
 
 ## In organ dysfunction, early optimized exposure and measurement are replacing empiric dose reduction {.no-table-lines}
@@ -496,20 +496,6 @@ Transition: renal replacement therapy is where exposure is hardest to predict.
 **Say.** only unbound drug distributes into tissue, reaches the bacteria and is filtered.
 :::
 
-## In ICU patients, protein binding spans up to tenfold <br> around the textbook value {visibility="uncounted"}
-
-![](figures/unbound_fraction_range.png){fig-align="center" width="950"}
-
-::: aside
-Published summary statistics. Ceftriaxone: [@schleibinger2015; @wong2013]. Flucloxacillin: [@wallenburg2021; @moser2021]. Ertapenem: [@liebchen2014]
-:::
-
-::: notes
-**Say.** Backup. Measured unbound fractions in ICU patients for three highly bound drugs, against the textbook values. Bars mix interquartile ranges and full ranges, as each paper reports. The direction differs between cohorts and assays; what is consistent is that the label value does not predict the patient.
-
-**Background and if asked.** Section image. Bars mix IQR and range because that is what each paper reports. The assay matters as well: unbound fraction by ultrafiltration depends on pH and temperature (Kratzer 2014; Liebchen 2014), and Wong 2013 found that published binding values OVER-predicted unbound ceftriaxone and flucloxacillin in their cohort. Direction differs between cohorts and assays; unpredictability is the consistent finding.
-:::
-
 ## Cohorts link low albumin to worse outcomes; the largest carbapenem comparison found no drug-specific effect
 
 ![](figures/hypoalbuminaemia_outcomes.png){fig-align="center" height="500"}
@@ -574,20 +560,6 @@ Verification status: Pletz confirmed in the paper's own table; Liebchen and Burk
 
 
 
-## In the binding-only model, a shorter interval shrinks the albumin effect on the trough (theoretical) {visibility="uncounted"}
-
-![](figures/binding_trough_regimens.png){fig-align="center" width="900"}
-
-::: aside
-Mechanistic simulation, not data; binding-only scenario (unbound clearance and tissue volume held constant). Premise: [@benet2002; @toutain2002; @gandia2023]
-:::
-
-::: notes
-**Say.** Backup, if asked why 12-hourly dosing or infusion is proposed for highly bound drugs. The same gram a day given five ways in the binding-only scenario. As the interval shortens the albumin penalty on the trough shrinks, and on continuous infusion it disappears. This is a theoretical illustration; these regimens are not licensed for ertapenem.
-
-**Background and if asked.** Binding-only scenario from the binding slide (unbound fraction 5% to 15%, unbound clearance and tissue volume unchanged). Ratio of the low-albumin to the normal-albumin unbound trough: 0.19 at q24h, 0.50 at q12h, 0.66 at q8h, 0.75 at q6h and 1.0 on continuous infusion, where the two points coincide because with no trough there is nothing for binding to change. fT\>MIC (0.5 mg/L) goes from 62% and 48% at q24h to 100% and 100% at q6h and on continuous infusion. Unbound AUC is 36.1 mg.h/L in every arm. The measured half-lives on the debate slide show that real ICU patients often do not follow the binding-only scenario, so this is the upper bound of the albumin effect, not its expected size.
-:::
-
 ## If only binding changes, unbound exposure is preserved; the trough depends on what else changes (model)
 
 ![](figures/binding_trough_mechanism.png){fig-align="center" width="980"}
@@ -625,6 +597,10 @@ If challenged: one deterministic patient, parameters chosen so that the normal-a
 # What should I do? {background-color="#b20e10"}
 
 ![](figures/confusion_arrow.png){fig-align="center"}
+
+::: notes
+**Say** (about 0.25 min). So, for a patient like this one, what should I actually do? One pathway, next.
+:::
 
 ## Load appropriately, optimise the maintenance infusion, and reassess clearance and exposure from day 1
 
