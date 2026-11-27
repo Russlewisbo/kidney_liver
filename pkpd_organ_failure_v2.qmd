@@ -371,7 +371,6 @@ Transition: if the estimate misleads, measure the drug. Does that work?
 **Background and if asked.** The liver counterpart of the creatinine-equation slide in this section, and the place where narrow-index drugs get overdosed. Singapura 2021: across all levels of GFR, creatinine-based equations overestimate (SMD 0.51), cystatin C-based equations underestimate (SMD -0.3), and the combined creatinine-cystatin C equation is least biased (-3.6 mL/min/1.73 m2) but imprecise. The clinically important subset is measured GFR below 60, where decisions about dosing and about simultaneous liver-kidney transplantation are made: every equation overestimated, pooled +21.7 (17.7-25.7). The least biased were CKD-EPI cystatin C +10.3 and GRAIL +12.6, but GRAIL was evaluated in a single study and the confidence intervals overlap, so do not present any equation as the solution. The consequence, as a direction and not as a correction to apply to one patient's result: on average a measured GFR of 30 would be reported as roughly 40 to 52 depending on the equation, and that is the number a nomogram or a pharmacy system uses to pick an aminoglycoside or vancomycin dose. Ascites alone adds about +8.3. Practical line: in decompensated cirrhosis with suspected kidney dysfunction, do not dose narrow-index drugs on a creatinine equation; cystatin C and drug levels are the usable tools, and use HRS-AKI terminology from the 2024 ADQI-ICA consensus. Be careful recommending a timed urine collection here: tubular secretion of creatinine rises as GFR falls, so measured urinary clearance also overestimates true GFR in cirrhosis. Two caveats on the figure: the below-60 subset is only 6 studies and 467 patients, and selecting patients on a low measured GFR inflates the apparent overestimate somewhat (regression to the mean). The 10-22 range runs from the least biased single equation to the pooled estimate.
 :::
 
-
 ## Measured GFR is reaching the bedside, but not for the patients whose doses are hardest to get right {visibility="uncounted"}
 
 <br>
@@ -399,7 +398,6 @@ So these tools measure better, but none is yet validated for dosing in the ICU. 
 
 **Background and if asked.** Transdermal GFR (MediBeacon TGFR, Lumitrace/relmapirazin): first-in-human multicentre study, 74 participants from normal to CKD stage 4, all Fitzpatrick skin types, r² 0.90 and P30 91.9% against plasma GFR (Dorshow 2025, JASN). Pivotal study, 182 participants, P30 94% (89-97%); 96% above and 92% below 60 mL/min/1.73 m²; 96% for skin types I-III and 90% for IV-VI (Dorshow 2026). FDA approval 17 January 2025, next-generation reusable sensor December 2025; academic early access in the US and China from 2026. FDA review comments worth knowing: needs an IV line, results in 8-24 hours depending on kidney function, limited patient movement during baseline, no comparison with cystatin C presented, and the study population was healthier than expected. All study authors are MediBeacon employees or affiliates. Proenkephalin (penKid): Beunders 2023, measured GFR by iohexol or iothalamate; bias 0.5 vs 1.3 mL/min/1.73 m² for CKD-EPI 2021 (P = 0.06), P30 83% vs 80% (P = 0.13), so equivalent, not superior, to the best creatinine equation. Martin 2025: about 18,000 measurements in 4,169 ICU patients; predicted AKI better than creatinine when admission creatinine was normal, but no measured GFR reference. Cystatin C: Barreto 2025 is a modelling and simulation study in the same 120-patient BLOOM cohort as Barreto 2023, not prospectively validated; it also reduced extreme fAUC values (7% vs 20%). Kågedal 2025: 26 ICU patients, mean iohexol GFR 77 mL/min against urinary creatinine clearance 97; eGFRcr overestimated and eGFRcys underestimated, attributed to tubular creatinine secretion and increased cystatin C production. Lin 2026 (BJCP review): cystatin C is complementary information, not an ICU reference standard; match the kidney-function metric to the one used in the label or PK model. Not on the slide: kinetic eGFR (no dosing studies in ICU AKI), and injury biomarkers such as TIMP-2·IGFBP7, which flag kidney damage but do not measure filtration and should not be used to set a dose.
 :::
-
 
 ## During renal replacement therapy (RRT), urine output and RRT intensity set the dose
 
@@ -447,7 +445,6 @@ Aztreonam-avibactam: on the panel, Shields said there are no labelled CRRT doses
 If asked why meropenem in SMARRT barely moved with intensity: at the standard target the dose was 1-1.5 g/day in every cell; the effluent signal appears at the higher target, and meropenem keeps meaningful non-renal clearance. The relationship is the same; the margin is wider. Micafungin is the counter-example: coefficient below 0.01, so no CRRT adjustment.
 :::
 
-
 ## Measure drug directly: <br> TDM and model-informed precision dosing (MIPD) {visibility="uncounted"}
 
 <br> <br>
@@ -491,7 +488,6 @@ Transition: renal replacement therapy is where exposure is hardest to predict.
 :::
 
 ## Only unbound drug distributes, acts and is cleared {visibility="uncounted"}
-
 
 ![](figures/antimicrobial-protein-binding.png){fig-align="center"}
 
@@ -545,9 +541,6 @@ Ackerman 2020 (retrospective, propensity-matched, n = 212): treatment failure 17
 Unbound drug and outcome: Moser 2021 measured unbound flucloxacillin. Higher unbound troughs were seen in patients who died, an association that disappeared after adjustment, and neurotoxicity rose with the unbound trough (OR 1.12 per mg/L). So it is not true that no outcome study measured unbound drug. The narrower statement is the defensible one: the ertapenem and ceftriaxone cohorts on this slide do not establish that altered unbound exposure mediates the association between albumin and outcome. Full table: hypoalbuminaemia_outcomes_evidence_table.md in the repo.
 :::
 
-
-
-
 ## If only binding changes, unbound exposure is preserved; the trough depends on what else changes (model)
 
 ![](figures/binding_trough_mechanism.png){fig-align="center" width="980"}
@@ -579,8 +572,6 @@ Measured support for the volume scenario: in Burkhardt 2007 (17 patients with ve
 
 If challenged: one deterministic patient, parameters chosen so that the normal-albumin case reproduces ertapenem's 4 h half-life; the 5% to 15% shift is conservative, since Liebchen 2014 measured 31-54% unbound in ICU patients. 48% fT\>MIC still clears the conventional 40% carbapenem target at the breakpoint MIC, so the binding-only scenario could not by itself explain a mortality odds ratio of 4.6. The same identity cuts against the caspofungin backup slide: a lower total AUC with low albumin does not by itself mean a lower unbound AUC.
 :::
-
-
 
 ## Measured ertapenem half-life in ICU patients is no shorter than in volunteers: the case against it is contested
 
@@ -626,6 +617,9 @@ Mechanistic simulation, not data; binding-only scenario (unbound clearance and t
 **Background and if asked.** Binding-only scenario from the binding slide (unbound fraction 5% to 15%, unbound clearance and tissue volume unchanged). Ratio of the low-albumin to the normal-albumin unbound trough: 0.19 at q24h, 0.50 at q12h, 0.66 at q8h, 0.75 at q6h and 1.0 on continuous infusion, where the two points coincide because with no trough there is nothing for binding to change. fT\>MIC (0.5 mg/L) goes from 62% and 48% at q24h to 100% and 100% at q6h and on continuous infusion. Unbound AUC is 36.1 mg.h/L in every arm. The measured half-lives on the debate slide show that real ICU patients often do not follow the binding-only scenario, so this is the upper bound of the albumin effect, not its expected size.
 :::
 
+# What should I do? {background-color="#b20e10"}
+
+![](figures/confusion_arrow.png){fig-align="center"}
 
 ## Load appropriately, optimise the maintenance infusion, and reassess clearance and exposure from day 1
 
@@ -686,7 +680,6 @@ Label caveats on residual function: [@fda_fetroja2026; @ema_emblaveo2026]. Conce
 **Background and if asked.** These points come from the Contagion Live IDSA 2026 panel (episode 7). Shields: CRRT is a moving target - patients go on and off, the flow rate changes - and when between two regimens they always round up, because CRRT is a risk factor for resistance and failure and these are safe drugs. Pogue: in early AKI, aggressive resuscitation can reverse kidney injury quickly, so get the first window right and pull back later if function stays depressed; cefiderocol also has a labelled dose for augmented clearance (2 g q6h at CrCl 120 or more). Haidar: clinicians should defer to the ICU pharmacist on these doses. Both labels say their CRRT doses are initial doses assuming no residual renal function, to be tailored as residual function changes. The balance is the RRT nomogram slide: rounding up is the panel's and my pragmatic suggestion for wide-index β-lactams in the first days, not label text; among patients on established RRT, higher-than-needed concentrations were more common than low ones, and cefepime is the exception where that matters. Loading doses are band-specific in the aztreonam-avibactam product information (1.35/0.45 g at 1-2 L/h; 2/0.67 g at 3-5 L/h), so 'full loading dose' means the loading dose for that effluent band. 'Re-dose when the circuit changes' was misleading: the instruction is to recalculate the maintenance regimen when the delivered clearance changes; a supplemental dose is justified only when the interruption and the drug exposure call for it. The "delivered effluent" point is my addition, not the panel's.
 :::
 
-
 ## In ICU patients, protein binding spans up to tenfold <br> around the textbook value {visibility="uncounted"}
 
 ![](figures/unbound_fraction_range.png){fig-align="center" width="950"}
@@ -728,7 +721,6 @@ Sensitivity analysis of the presenter's simulation. Published covariate model: [
 
 **Background and if asked.** 32_bastida_model_sensitivity.R. Presenter's model: CL = 2.4 + 0.085 x CrCl (L/h). Published model (Bastida 2020): CL = 8.35 x (CrCl/77.1)\^0.528 x (MELD/18.7)\^-0.547, with MELD set to the cohort median; V 28.2 L in both. Clearance at CrCl 20 / 100 / 160 mL/min: 4.1 / 10.9 / 16.0 L/h (presenter) against 4.1 / 9.6 / 12.3 L/h (published). Hours below 2 mg/L in the first 48 h, for no recovery / recovery to baseline / augmented clearance. Table dose (1 g q12h): 0 / 7.9 / 12.7 against 0 / 5.9 / 9.8. Standard 1 g q8h: 0 / 0.3 / 7.2 against 0 / 0 / 2.6. Loading dose plus 1 g q8h over 3 h: 0 / 0 / 3.3 against 0 / 0 / 0 (lowest trough 2.3 mg/L). Loading dose plus 2 g q8h over 3 h: 0 in every cell with both. The equation was reconstructed from excerpts of the publisher's page because the full text was not accessible; check it against the PDF before showing this slide. Between-patient variability in the published model is large (about 43% on clearance), so individual patients will fall on either side of both lines.
 :::
-
 
 ## Backup: the caspofungin dose reduction for Child-Pugh B is contested, in sepsis without cirrhosis and in cirrhosis {visibility="uncounted"}
 
