@@ -1,6 +1,6 @@
 # Speaker notes
 Russell E. Lewis, Pharm.D., FCCP
-2026-11-26
+2026-11-27
 
 Generated from `pkpd_organ_failure_v2.qmd` by `29_speaker_notes.R`; edit
 the notes in the deck and re-run the script, not this file. Slide
@@ -8,7 +8,7 @@ numbers match the deck’s on-screen counter. **Say** is the script to
 read aloud; **Background and if asked** is reference material for
 questions. The clock is the cumulative time at the end of each slide.
 
-## Slide 1 · Optimizing antimicrobial therapy in patients with liver and kidney dysfunction
+## Slide 1 · Optimizing antimicrobial dosing in patients with kidney and liver dysfunction
 
 *about 0.5 min, clock 0:30 · section divider*
 
@@ -20,13 +20,15 @@ liver are failing? I will stay mostly with the β-lactams, and I will say
 each time whether the evidence is a randomised trial, a cohort, or my
 own simulation.
 
-Timing guide: about 26.5 minutes at the pace in these notes, 20 content
-slides, for a 30-minute slot. If you are running late, the slides to
-skip are the cirrhosis GFR slide, the measured-GFR slide and the TDM
-trials slide; say their titles and move on. Everything cut from the
-43-minute version is in the backup section after the take-home slide.
+Timing guide: about 26 minutes at the pace in these notes (24 numbered
+slides: 19 content slides, the title, three section dividers and the
+closing slide), for a 30-minute slot. If you are running late, the
+slides to skip are the cirrhosis GFR slide, the measured-GFR slide and
+the TDM trials slide, which saves about 4 minutes; say their titles and
+move on. Everything cut from the 43-minute version is in the backup
+section after the take-home slide.
 
-## Slide 2 · Three changes to how we dose when the kidney or liver is failing
+## Slide 2 · Three fundamental aspects of antibiotic dosing in patients with renal or hepatic dysfunction are changing
 
 *about 0.75 min, clock 1:15*
 
@@ -210,7 +212,7 @@ cirrhosis with septic shock, renal dysfunction was present in 71.5% vs
 cohorts; resolution is less frequent in cirrhosis with HRS-AKI, so do
 not quote 57% for our patient specifically.
 
-## Slide 7 · At CrCl 30–50 mL/min, the deeper β-lactam dose reductions were followed by lower cure: a signal, not proof
+## Slide 7 · At CrCl 30–50 mL/min, β-lactam dose reductions were followed by lower cure: a signal, not proof
 
 *about 1.25 min, clock 7:21*
 
@@ -460,42 +462,9 @@ are the correlation of 0.2 and the limits of agreement. The reference
 here is an 8-h urinary clearance, which Carlier showed overestimates
 inulin GFR.
 
-## Slide 14 · Four in ten ICU patients have augmented renal clearance, and it predicts sub-target β-lactam troughs
+## Slide 14 · In cirrhosis, GFR equations overestimate once the true value falls below 60: by 10 to 22 mL/min
 
 *about 1 min, clock 14:27*
-
-Augmented renal clearance is a creatinine clearance above about 130,
-present in roughly four in ten ICU patients: young, trauma, sepsis after
-resuscitation.
-
-On the right, Udy’s cohort on standard doses: four in ten troughs were
-below the MIC and seven in ten below four times the MIC, and a clearance
-above 130 was the predictor. EXPAT and Wong 2018 agree: about 2.5 times
-the odds of missing target.
-
-This is the patient a creatinine-based estimate cannot see, because the
-creatinine is ‘normal’. It is where our patient was heading at hour 24.
-
-Transition: in liver disease the estimate fails in the other direction.
-
-#### Background and if asked
-
-Udy 2012 (n = 52): trough \>= MIC in 58% (30/52) and \>= 4x MIC in 31%
-(16/52) overall. The abstract says CrCl \>= 130 was “associated with
-trough \< MIC in 82% and \< 4x MIC in 72%”. Those two numbers cannot
-both be the proportion of ARC patients below target (82% below MIC would
-force at least 82% below 4x MIC), so they are probably the share of
-sub-target troughs that came from ARC patients. They are NOT on the
-slide; CHECK the full text before quoting either. Hefny 2022: pooled
-prevalence 39%, but very heterogeneous and weighted toward trauma and
-neuro ICUs. Abdulla 2020 (EXPAT, n = 147): 63.3% attained 100%
-fT\>MIC(ECOFF); eGFR \>= 90 was a risk factor for non-attainment. Wong
-2018: ARC raised the odds of missing 100% fT\>MIC (OR 2.47). Carrie
-2018: with high-dose continuous infusion the underdosing rate was 12%.
-
-## Slide 15 · In cirrhosis, GFR equations overestimate once the true value falls below 60: by 10 to 22 mL/min
-
-*about 1 min, clock 15:27*
 
 In cirrhosis, muscle mass is low and creatinine production falls, so
 creatinine overstates kidney function.
@@ -539,6 +508,39 @@ figure: the below-60 subset is only 6 studies and 467 patients, and
 selecting patients on a low measured GFR inflates the apparent
 overestimate somewhat (regression to the mean). The 10-22 range runs
 from the least biased single equation to the pooled estimate.
+
+## Slide 15 · Four in ten ICU patients have augmented renal clearance, and it predicts sub-target β-lactam troughs
+
+*about 1 min, clock 15:27*
+
+Augmented renal clearance is a creatinine clearance above about 130,
+present in roughly four in ten ICU patients: young, trauma, sepsis after
+resuscitation.
+
+On the right, Udy’s cohort on standard doses: four in ten troughs were
+below the MIC and seven in ten below four times the MIC, and a clearance
+above 130 was the predictor. EXPAT and Wong 2018 agree: about 2.5 times
+the odds of missing target.
+
+This is the patient a creatinine-based estimate cannot see, because the
+creatinine is ‘normal’. It is where our patient was heading at hour 24.
+
+Transition: in liver disease the estimate fails in the other direction.
+
+#### Background and if asked
+
+Udy 2012 (n = 52): trough \>= MIC in 58% (30/52) and \>= 4x MIC in 31%
+(16/52) overall. The abstract says CrCl \>= 130 was “associated with
+trough \< MIC in 82% and \< 4x MIC in 72%”. Those two numbers cannot
+both be the proportion of ARC patients below target (82% below MIC would
+force at least 82% below 4x MIC), so they are probably the share of
+sub-target troughs that came from ARC patients. They are NOT on the
+slide; CHECK the full text before quoting either. Hefny 2022: pooled
+prevalence 39%, but very heterogeneous and weighted toward trauma and
+neuro ICUs. Abdulla 2020 (EXPAT, n = 147): 63.3% attained 100%
+fT\>MIC(ECOFF); eGFR \>= 90 was a risk factor for non-attainment. Wong
+2018: ARC raised the odds of missing 100% fT\>MIC (OR 2.47). Carrie
+2018: with high-dose continuous infusion the underdosing rate was 12%.
 
 ## Slide 16 · Measured GFR is reaching the bedside, but not yet for the patients whose doses are hardest to get right
 
@@ -612,54 +614,9 @@ the slide: kinetic eGFR (no dosing studies in ICU AKI), and injury
 biomarkers such as TIMP-2·IGFBP7, which flag kidney damage but do not
 measure filtration and should not be used to set a dose.
 
-## Backup, not numbered · Measure drug directly: TDM and model-informed precision dosing (MIPD)
-
-Backup. How model-informed precision dosing works: a population model
-and covariates give a first dose, a measured concentration updates the
-estimate of this patient’s clearance, and the dose is adjusted.
-
-## Slide 17 · TDM-guided dosing has not improved clinical outcomes in three randomised trials; β-lactam target attainment rose in only one
+## Slide 17 · During renal replacement therapy (RRT), urine output and RRT intensity set the dose
 
 *about 1.25 min, clock 18:12*
-
-Three randomised trials. Compare the arms within each trial, because
-each used a different target.
-
-TARGET, piperacillin-tazobactam: attainment more than doubled, 15 to
-37%. Right Dose, Right Now: 3 to 69%, but that is ciprofloxacin; the
-β-lactams did not move. DOLPHIN, on day 3: no change.
-
-None improved a clinical outcome. Surviving Sepsis 2026 suggests TDM
-case by case, on very low certainty evidence.
-
-So I will not tell you that measuring is proven. My reading is that day
-3 is late, the populations were unselected, and, which is the third
-claim, almost all of them measured total rather than unbound drug. The
-candidates for benefit are augmented clearance, renal replacement
-therapy and the highly bound drugs.
-
-Transition: renal replacement therapy is where the case for measuring is
-strongest.
-
-#### Background and if asked
-
-Measuring is rational but unproven; say so, because the section title
-invites the challenge. TARGET was underpowered for mortality (21.6% vs
-25.8%, not significant), which is the fair reply to “no benefit”.
-Targets differ between trials; compare arms within a trial. TARGET:
-14.6% to 37.3%, SOFA unchanged. Right Dose, Right Now: ciprofloxacin 3%
-to 69%; attainment did not improve for vancomycin, meropenem or
-ceftriaxone; clinical endpoints unchanged. DOLPHIN: 59.5% vs 60.4% at
-day 3; ICU stay IRR 1.16 (0.96-1.41). Surviving Sepsis 2026: TDM
-suggested case by case (conditional, very low certainty). Exposure
-changed but outcome did not, so either the targets, the timing (day 3 is
-late) or the populations were wrong. Candidates for benefit: augmented
-clearance, RRT, highly bound drugs, toxicity risk. And one more reason,
-which is section 3: most of these trials measured TOTAL concentrations.
-
-## Slide 18 · During RRT, urine output and RRT intensity set the dose
-
-*about 1.25 min, clock 19:27*
 
 The SMARRT nomogram for meropenem: 300 patients on renal replacement in
 22 ICUs, redrawn from Roberts 2025.
@@ -705,9 +662,9 @@ failure to reach the lower target in 4% meropenem, 4% piperacillin, 55%
 vancomycin; the higher target in 26%, 36% and 72%. The six CRRT bedside
 rules are a backup slide.
 
-## Slide 19 · On CRRT the effluent flow rate replaces the creatinine clearance: newer labels now dose by it
+## Slide 18 · On CRRT the effluent flow rate replaces the creatinine clearance: newer labels now dose by it
 
-*about 1.5 min, clock 20:57*
+*about 1.5 min, clock 19:42*
 
 On CRRT the filter is the kidney, and its clearance is the effluent flow
 rate times the sieving coefficient. The right panel shows that for
@@ -791,6 +748,65 @@ SMARRT slide: rounding up is for wide-index β-lactams in the first
 window; patients on RRT for days are more often over-exposed than
 under-exposed, and cefepime is the exception where that matters. The
 “delivered effluent” point is my addition, not the panel’s.
+
+## Backup, not numbered · Measure drug directly: TDM and model-informed precision dosing (MIPD)
+
+Backup. How model-informed precision dosing works: a population model
+and covariates give a first dose, a measured concentration updates the
+estimate of this patient’s clearance, and the dose is adjusted.
+
+## Slide 19 · Three randomised trials of TDM-guided dosing: no clinical outcome improved, and β-lactam target attainment rose in only one
+
+*about 1.25 min, clock 20:57*
+
+Three randomised trials. Compare the arms within each trial, because
+each used a different target.
+
+TARGET, piperacillin-tazobactam: attainment more than doubled, 15 to
+37%. Right Dose, Right Now: 3 to 69%, but that is ciprofloxacin; the
+β-lactams did not move. DOLPHIN, on day 3: no change.
+
+None improved a clinical outcome, and none was designed around survival:
+TARGET’s primary endpoint was organ dysfunction, DOLPHIN’s was ICU stay,
+and Right Dose, Right Now’s was target attainment itself. Mortality was
+a secondary outcome in all three, with no significant difference. The
+meta-analysis in the footnote, eleven studies but seven of them
+retrospective cohorts, does show better clinical and microbiological
+cure with TDM, but again no effect on mortality. Surviving Sepsis 2026
+suggests TDM case by case, on very low certainty evidence.
+
+So I will not tell you that measuring is proven. My reading is that day
+3 is late, the populations were unselected, and, which is the third
+claim, almost all of them measured total rather than unbound drug. The
+candidates for benefit are augmented clearance, renal replacement
+therapy and the highly bound drugs.
+
+Transition: renal replacement therapy is where the case for measuring is
+strongest.
+
+#### Background and if asked
+
+Measuring is rational but unproven; say so, because the section title
+invites the challenge. TARGET was underpowered for mortality (28-day
+21.6% vs 25.8%, RR 0.8, 95% CI 0.5-1.3, p = 0.44), which is the fair
+reply to “no benefit”. Targets differ between trials; compare arms
+within a trial. TARGET: 14.6% to 37.3%, SOFA unchanged. Right Dose,
+Right Now: ciprofloxacin 3% to 69%; attainment did not improve for
+vancomycin, meropenem or ceftriaxone; clinical endpoints unchanged.
+DOLPHIN (primary endpoint ICU length of stay): attainment pooled across
+β-lactams and ciprofloxacin (about 30% of the cohort received
+ciprofloxacin), 55.6% vs 60.9% at day 1 (before the intervention could
+act), 59.5% vs 60.4% at day 3, 60% vs 50% at day 5, none significant;
+the main paper does not report β-lactam attainment by arm. ICU stay IRR
+1.16 (0.96-1.41); β-lactam subgroup IRR 1.20 (0.96-1.52). Mortality
+numerically higher with MIPD, none significant: ICU 21.7% vs 18.1%,
+28-day 26.5% vs 24.6% (adjusted OR 1.04, 0.65-1.66), hospital 28.0% vs
+25.6%, 6-month 36.5% vs 32.2%. Surviving Sepsis 2026: TDM suggested case
+by case (conditional, very low certainty). Exposure changed but outcome
+did not, so either the targets, the timing (day 3 is late) or the
+populations were wrong. Candidates for benefit: augmented clearance,
+RRT, highly bound drugs, toxicity risk. And one more reason, which is
+section 3: most of these trials measured TOTAL concentrations.
 
 ## Slide 20 · 3 · Protein binding is not a constant
 
@@ -888,6 +904,23 @@ does not by itself mean a lower unbound AUC. The identity - unbound AUC
 independent of binding - is not a parameter choice, it is algebra, and
 it is the only part of the figure you need to defend.
 
+## Backup, not numbered · In ICU patients, protein binding spans up to tenfold around the textbook value
+
+Backup. Measured unbound fractions in ICU patients for three highly
+bound drugs, against the textbook values. Bars mix interquartile ranges
+and full ranges, as each paper reports. The direction differs between
+cohorts and assays; what is consistent is that the label value does not
+predict the patient.
+
+#### Background and if asked
+
+Section image. Bars mix IQR and range because that is what each paper
+reports. The assay matters as well: unbound fraction by ultrafiltration
+depends on pH and temperature (Kratzer 2014; Liebchen 2014), and Wong
+2013 found that published binding values OVER-predicted unbound
+ceftriaxone and flucloxacillin in their cohort. Direction differs
+between cohorts and assays; unpredictability is the consistent finding.
+
 ## Slide 22 · Hypoalbuminaemia linked to failure of ertapenem and ceftriaxone
 
 *about 1.5 min, clock 24:33*
@@ -964,30 +997,9 @@ q8h over 3 h is the regimen that keeps the whole of the last interval
 above the MIC of 2 mg/L. That is above the labelled meropenem dose for
 most indications; say so if asked.
 
-## Slide 24 · Three claims to take home
+## Slide 24 · Three fundamental aspects of antibiotic dosing in patients with renal or hepatic dysfunction are changing
 
-*about 0.75 min, clock 26:33*
-
-Three claims to take home.
-
-One: dose for the infection first. Full loading dose, unreduced
-wide-index β-lactam, prolonged infusion; reassess when the urine returns
-and at 48 hours.
-
-Two: estimates mislead. The creatinine lags and the equations miss the
-individual, so use the urine output, a measured clearance or cystatin C,
-and the RRT dose. Drug-level monitoring is rational and not yet proven.
-
-Three: binding is not a constant. Low albumin costs the trough, so 2
-grams of ceftriaxone and meropenem over ertapenem, and never read a
-level with a fixed fraction.
-
-Thank you. I am happy to take questions.
-
-#### Background and if asked
-
-Closing slide repeats the mapping images (assertion-evidence
-convention). Thank you; questions.
+*No notes.*
 
 ## Backup, not numbered · Backup slides
 
@@ -1054,23 +1066,6 @@ concentrations. Caspofungin is about 97% bound, low-extraction and
 AUC-driven, so by the identity on the binding-mechanism slide a lower
 total AUC with low albumin need not mean a lower unbound AUC. Albumin
 explained about 20% of the variance in AUC (r = 0.45).
-
-## Backup, not numbered · Backup: in ICU patients, protein binding spans up to tenfold around the textbook value
-
-Backup. Measured unbound fractions in ICU patients for three highly
-bound drugs, against the textbook values. Bars mix interquartile ranges
-and full ranges, as each paper reports. The direction differs between
-cohorts and assays; what is consistent is that the label value does not
-predict the patient.
-
-#### Background and if asked
-
-Section image. Bars mix IQR and range because that is what each paper
-reports. The assay matters as well: unbound fraction by ultrafiltration
-depends on pH and temperature (Kratzer 2014; Liebchen 2014), and Wong
-2013 found that published binding values OVER-predicted unbound
-ceftriaxone and flucloxacillin in their cohort. Direction differs
-between cohorts and assays; unpredictability is the consistent finding.
 
 ## Backup, not numbered · Backup: an albumin correction of the phenytoin type fails for β-lactams, and performs poorly even for phenytoin in the ICU
 

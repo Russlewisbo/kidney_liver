@@ -6,7 +6,7 @@
 $font-family-sans-serif: 'Jost', 'DejaVu Sans', Helvetica, Arial, sans-serif !default;
 $font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas,
   "Liberation Mono", "Courier New", monospace !default;
-$presentation-font-size-root: 20px !default;
+$presentation-font-size-root: 24px !default;
 $presentation-font-smaller: 0.7 !default;
 $presentation-line-height: 1.05 !default;
 
@@ -171,11 +171,12 @@ $selectionColor: $selection-color !default;
 .reveal h1 {
   text-align: center;
   width: 100%;
+  line-height: 1.0;
 }
 
 .reveal h2 {
   text-align: left;
-  line-height: 1.2;
+  line-height: 1.1;
 }
 
 .reveal h3 {
