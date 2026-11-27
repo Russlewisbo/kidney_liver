@@ -327,6 +327,29 @@ Transition: one group the creatinine cannot see at all.
 **Background and if asked.** Baptista 2014 (54 ICU patients with normal creatinine, 644 paired 8-h urinary clearances; 12 nested cut-off subgroups): no difference in means (8-h CrCl 135.5 vs CG 135.7), but R = 0.2 and all equations underestimated when measured CrCl \>120 and overestimated when \<120. Carlier 2015 (inulin reference, n = 68): creatinine equations biased and imprecise; measured urinary CrCl overestimated GFR; cystatin C equations unbiased but still imprecise. Barreto 2023: eGFRcr-cysC was the best predictor of cefepime clearance (n = 120), in a cohort that excluded stage 2 or worse AKI, renal replacement and ECMO, so it does not cover the unstable patients this talk is about. Hanna 2023 (n = 1,869 cancer patients): eGFRcys \>30% lower than eGFRcr in 29%; vancomycin \>30 mg/L 24% vs 9%, adjusted OR 2.59 (1.08-7.03). Present measured CrCl and cystatin C as complementary and better, not as the answer: a timed urinary creatinine clearance is not a measured GFR (tubular secretion), cystatin C has its own non-GFR determinants (inflammation, corticosteroids, thyroid function), and neither is the drug's clearance, which also depends on tubular secretion, non-renal elimination and any extracorporeal circuit. Statistical caveat, concede it if raised: stratifying by the measured value, which is itself noisy, guarantees that estimates look too low in the top strata and too high in the bottom ones (regression to the mean). So do not lean on the "direction" of the error from the left panel; the defensible findings are the correlation of 0.2 and the limits of agreement. The reference here is an 8-h urinary clearance, which Carlier showed overestimates inulin GFR.
 :::
 
+## In cirrhosis with measured GFR below 60, equations read high by 10 to 22 mL/min/1.73 m² on average
+
+<br>
+
+![](figures/cirrhosis_gfr_bias.png){fig-align="center" width="950"}
+
+::: aside
+Meta-analysis: [@singapura2021] (25 studies, 4,565 patients; the \<60 subset is 6 studies, 467 patients). Consensus definitions of HRS-AKI: [@nadim2024]
+:::
+
+::: notes
+**Say** (about 1 min). In cirrhosis, muscle mass is low and creatinine production falls, so creatinine overstates kidney function.
+
+This meta-analysis looked at the subgroup that matters: measured GFR below 60. Every equation read high, by 10 to 22 mL/min on average. That is a pooled bias, not a correction to subtract from your patient's result. But it gives the direction: the number that a nomogram uses for vancomycin or an aminoglycoside tends to be too high, and that is how narrow-index drugs get overdosed in cirrhosis.
+
+Practical line: in decompensated cirrhosis, do not dose a narrow-index drug on a creatinine equation alone. Use cystatin C if you have it, and drug levels.
+
+Transition: if the estimate misleads, measure the drug. Does that work?
+
+**Background and if asked.** The liver counterpart of the creatinine-equation slide in this section, and the place where narrow-index drugs get overdosed. Singapura 2021: across all levels of GFR, creatinine-based equations overestimate (SMD 0.51), cystatin C-based equations underestimate (SMD -0.3), and the combined creatinine-cystatin C equation is least biased (-3.6 mL/min/1.73 m2) but imprecise. The clinically important subset is measured GFR below 60, where decisions about dosing and about simultaneous liver-kidney transplantation are made: every equation overestimated, pooled +21.7 (17.7-25.7). The least biased were CKD-EPI cystatin C +10.3 and GRAIL +12.6, but GRAIL was evaluated in a single study and the confidence intervals overlap, so do not present any equation as the solution. The consequence, as a direction and not as a correction to apply to one patient's result: on average a measured GFR of 30 would be reported as roughly 40 to 52 depending on the equation, and that is the number a nomogram or a pharmacy system uses to pick an aminoglycoside or vancomycin dose. Ascites alone adds about +8.3. Practical line: in decompensated cirrhosis with suspected kidney dysfunction, do not dose narrow-index drugs on a creatinine equation; cystatin C and drug levels are the usable tools, and use HRS-AKI terminology from the 2024 ADQI-ICA consensus. Be careful recommending a timed urine collection here: tubular secretion of creatinine rises as GFR falls, so measured urinary clearance also overestimates true GFR in cirrhosis. Two caveats on the figure: the below-60 subset is only 6 studies and 467 patients, and selecting patients on a low measured GFR inflates the apparent overestimate somewhat (regression to the mean). The 10-22 range runs from the least biased single equation to the pooled estimate.
+:::
+
+
 ## About four in ten ICU patients in pooled studies have augmented renal clearance; it predicts low β-lactam troughs
 
 <br>
@@ -349,27 +372,6 @@ Transition: in liver disease the estimate fails in the other direction.
 **Background and if asked.** Udy 2012 (n = 52): trough \>= MIC in 58% (30/52) and \>= 4x MIC in 31% (16/52) overall. The abstract says CrCl \>= 130 was "associated with trough \< MIC in 82% and \< 4x MIC in 72%". Those two numbers cannot both be the proportion of ARC patients below target (82% below MIC would force at least 82% below 4x MIC), so they are probably the share of sub-target troughs that came from ARC patients. They are NOT on the slide; CHECK the full text before quoting either. Hefny 2022: pooled prevalence 39%, but very heterogeneous and weighted toward trauma and neuro ICUs. Abdulla 2020 (EXPAT, n = 147): 63.3% attained 100% fT\>MIC(ECOFF); eGFR \>= 90 was a risk factor for non-attainment. Wong 2018: ARC raised the odds of missing 100% fT\>MIC (OR 2.47). Carrie 2018: with high-dose continuous infusion the underdosing rate was 12%.
 :::
 
-## In cirrhosis with measured GFR below 60, equations read high by 10 to 22 mL/min/1.73 m² on average
-
-<br>
-
-![](figures/cirrhosis_gfr_bias.png){fig-align="center" width="950"}
-
-::: aside
-Meta-analysis: [@singapura2021] (25 studies, 4,565 patients; the \<60 subset is 6 studies, 467 patients). Consensus definitions of HRS-AKI: [@nadim2024]
-:::
-
-::: notes
-**Say** (about 1 min). In cirrhosis, muscle mass is low and creatinine production falls, so creatinine overstates kidney function.
-
-This meta-analysis looked at the subgroup that matters: measured GFR below 60. Every equation read high, by 10 to 22 mL/min on average. That is a pooled bias, not a correction to subtract from your patient's result. But it gives the direction: the number that a nomogram uses for vancomycin or an aminoglycoside tends to be too high, and that is how narrow-index drugs get overdosed in cirrhosis.
-
-Practical line: in decompensated cirrhosis, do not dose a narrow-index drug on a creatinine equation alone. Use cystatin C if you have it, and drug levels.
-
-Transition: if the estimate misleads, measure the drug. Does that work?
-
-**Background and if asked.** The liver counterpart of the creatinine-equation slide in this section, and the place where narrow-index drugs get overdosed. Singapura 2021: across all levels of GFR, creatinine-based equations overestimate (SMD 0.51), cystatin C-based equations underestimate (SMD -0.3), and the combined creatinine-cystatin C equation is least biased (-3.6 mL/min/1.73 m2) but imprecise. The clinically important subset is measured GFR below 60, where decisions about dosing and about simultaneous liver-kidney transplantation are made: every equation overestimated, pooled +21.7 (17.7-25.7). The least biased were CKD-EPI cystatin C +10.3 and GRAIL +12.6, but GRAIL was evaluated in a single study and the confidence intervals overlap, so do not present any equation as the solution. The consequence, as a direction and not as a correction to apply to one patient's result: on average a measured GFR of 30 would be reported as roughly 40 to 52 depending on the equation, and that is the number a nomogram or a pharmacy system uses to pick an aminoglycoside or vancomycin dose. Ascites alone adds about +8.3. Practical line: in decompensated cirrhosis with suspected kidney dysfunction, do not dose narrow-index drugs on a creatinine equation; cystatin C and drug levels are the usable tools, and use HRS-AKI terminology from the 2024 ADQI-ICA consensus. Be careful recommending a timed urine collection here: tubular secretion of creatinine rises as GFR falls, so measured urinary clearance also overestimates true GFR in cirrhosis. Two caveats on the figure: the below-60 subset is only 6 studies and 467 patients, and selecting patients on a low measured GFR inflates the apparent overestimate somewhat (regression to the mean). The 10-22 range runs from the least biased single equation to the pooled estimate.
-:::
 
 ## Measured GFR is reaching the bedside, but not for the patients whose doses are hardest to get right {visibility="uncounted"}
 
@@ -421,7 +423,6 @@ Transition: for the newer agents, the same idea is now written into the labels.
 
 ## On CRRT the delivered effluent rate helps set the dose; residual kidney function still counts
 
-<br>
 
 ![](figures/crrt_effluent_dosing.png){fig-align="center" width="1000"}
 
@@ -447,7 +448,7 @@ If asked why meropenem in SMARRT barely moved with intensity: at the standard ta
 
 ## Measure drug directly: <br> TDM and model-informed precision dosing (MIPD) {visibility="uncounted"}
 
-<br> <br>
+<br>
 
 ![](antibiotic-dosing-workflow-single-tdm-fixed.png){fig-align="center"}
 
@@ -541,6 +542,52 @@ Ackerman 2020 (retrospective, propensity-matched, n = 212): treatment failure 17
 Unbound drug and outcome: Moser 2021 measured unbound flucloxacillin. Higher unbound troughs were seen in patients who died, an association that disappeared after adjustment, and neurotoxicity rose with the unbound trough (OR 1.12 per mg/L). So it is not true that no outcome study measured unbound drug. The narrower statement is the defensible one: the ertapenem and ceftriaxone cohorts on this slide do not establish that altered unbound exposure mediates the association between albumin and outcome. Full table: hypoalbuminaemia_outcomes_evidence_table.md in the repo.
 :::
 
+## Measured ertapenem half-life in ICU patients is no shorter than in volunteers: the case against it is contested
+
+![](figures/ertapenem_halflife_debate.png){fig-align="center" width="980"}
+
+::: aside
+Half-lives as tabulated by [@gandia2026] from [@burkhardt2007; @liebchen2014; @brink2009; @pletz2004]. Guidance: [@tamma2026]. Reply: [@heil2026]
+:::
+
+::: notes
+**Say** (about 1.5 min). This month's Clinical Infectious Diseases carries the argument. The IDSA 2026 guidance prefers meropenem or imipenem over ertapenem for ESBL infections in patients who are critically ill or hypoalbuminaemic. Its reason: a higher unbound fraction, enhanced clearance and a shortened half-life.
+
+Gandia and colleagues went back to the studies the guidance cites. On the left: the measured half-life is 4 to 5 hours in ICU patients, the same as in volunteers, for total and for unbound drug. The red dashed line is the 2.7 hours that my binding-only model predicted. Real patients did not follow it. Their argument: do not exclude ertapenem on this reasoning; optimise it, with 12-hourly dosing and unbound levels.
+
+Heil and Justo replied for the guidance and conceded that the sentence was an oversimplification: half-life depends on volume and clearance, both change in critical illness, and albumin's own effect cannot be isolated. They keep the advice as caution with imperfect data, not as proof.
+
+Two caveats of mine. These are studies of 6, 8 and 17 patients. And in two of them, unbound concentrations still fell below target late in the interval in some patients.
+
+Transition: so does low albumin show up in outcomes?
+
+**Background and if asked.** The exchange, published online in Clinical Infectious Diseases in November 2026. IDSA 2026 guidance, question 1.3: ertapenem, imipenem and meropenem are all preferred for ESBL-producing Enterobacterales infections outside the urinary tract, with imipenem or meropenem preferred in patients who are critically ill and/or hypoalbuminaemic; the pharmacokinetic sentence is that a higher unbound fraction leads to "enhanced clearance and a shortened serum half-life"; the guidance calls the clinical data limited and conflicting. The 2024 version was worded more strongly.
+
+Gandia et al. (letter): the statement conflates total clearance with elimination of the active unbound drug; their Table 1 gathers the half-lives in the figure. Critically ill: Burkhardt 2007, 4.15 (SD 1.33) h; Liebchen 2014, total 4.71 (range 3.76-6.52) and unbound 4.36 (3.25-8.15) h; Brink 2009, geometric means 4.5 h total and 4.8 h unbound (arithmetic means 5.7 and 10.1 h, with very large standard deviations). Volunteers: Pletz 2004, 4.5 h after a single dose and 4.3 h at steady state; Majumdar 3.8 h; Musson, unbound, 4.7 h. They cite Jung 2026 (next slide) and argue for optimisation, 12-hourly dosing and unbound TDM, and that steering patients to meropenem has an ecological cost.
+
+Heil and Justo (reply, two of the guidance authors): concede "oversimplification"; half-life is a hybrid of volume and clearance; in critical illness renal function, fluid status and albumin move together, so albumin cannot be isolated. They use dalbavancin as the example (Lodise 2026: albumin was related to the unbound fraction but was not a covariate on clearance). They support studying a 2 g loading dose, 500 mg to 1 g every 12 hours, and TDM.
+
+What the same three ICU studies also showed, and why the caution is not empty: in Burkhardt, estimated (not measured) unbound concentrations stayed above 2 mg/L for only about 6 h of the 24; in Brink, two patients had unbound concentrations above 1 mg/L for only about 7 h; in Liebchen, unbound concentrations exceeded 2 mg/L for a median 72% of the interval, with unbound fractions of 31-54%. So the half-life argument fails, but low late-interval unbound concentrations in individual patients are real; the mechanism is more likely clearance and volume than albumin itself.
+
+Verification status: Pletz confirmed in the paper's own table; Liebchen and Burkhardt matched to text fragments of the originals; the Brink half-lives could not be checked in the original and rest on Gandia's table. Speak of "the studies as tabulated by Gandia".
+:::
+
+
+
+## In the binding-only model, a shorter interval shrinks the albumin effect on the trough (theoretical) {visibility="uncounted"}
+
+![](figures/binding_trough_regimens.png){fig-align="center" width="900"}
+
+::: aside
+Mechanistic simulation, not data; binding-only scenario (unbound clearance and tissue volume held constant). Premise: [@benet2002; @toutain2002; @gandia2023]
+:::
+
+::: notes
+**Say.** Backup, if asked why 12-hourly dosing or infusion is proposed for highly bound drugs. The same gram a day given five ways in the binding-only scenario. As the interval shortens the albumin penalty on the trough shrinks, and on continuous infusion it disappears. This is a theoretical illustration; these regimens are not licensed for ertapenem.
+
+**Background and if asked.** Binding-only scenario from the binding slide (unbound fraction 5% to 15%, unbound clearance and tissue volume unchanged). Ratio of the low-albumin to the normal-albumin unbound trough: 0.19 at q24h, 0.50 at q12h, 0.66 at q8h, 0.75 at q6h and 1.0 on continuous infusion, where the two points coincide because with no trough there is nothing for binding to change. fT\>MIC (0.5 mg/L) goes from 62% and 48% at q24h to 100% and 100% at q6h and on continuous infusion. Unbound AUC is 36.1 mg.h/L in every arm. The measured half-lives on the debate slide show that real ICU patients often do not follow the binding-only scenario, so this is the upper bound of the albumin effect, not its expected size.
+:::
+
 ## If only binding changes, unbound exposure is preserved; the trough depends on what else changes (model)
 
 ![](figures/binding_trough_mechanism.png){fig-align="center" width="980"}
@@ -573,49 +620,7 @@ Measured support for the volume scenario: in Burkhardt 2007 (17 patients with ve
 If challenged: one deterministic patient, parameters chosen so that the normal-albumin case reproduces ertapenem's 4 h half-life; the 5% to 15% shift is conservative, since Liebchen 2014 measured 31-54% unbound in ICU patients. 48% fT\>MIC still clears the conventional 40% carbapenem target at the breakpoint MIC, so the binding-only scenario could not by itself explain a mortality odds ratio of 4.6. The same identity cuts against the caspofungin backup slide: a lower total AUC with low albumin does not by itself mean a lower unbound AUC.
 :::
 
-## Measured ertapenem half-life in ICU patients is no shorter than in volunteers: the case against it is contested
 
-![](figures/ertapenem_halflife_debate.png){fig-align="center" width="980"}
-
-::: aside
-Half-lives as tabulated by [@gandia2026] from [@burkhardt2007; @liebchen2014; @brink2009; @pletz2004]. Guidance: [@tamma2026]. Reply: [@heil2026]
-:::
-
-::: notes
-**Say** (about 1.5 min). This month's Clinical Infectious Diseases carries the argument. The IDSA 2026 guidance prefers meropenem or imipenem over ertapenem for ESBL infections in patients who are critically ill or hypoalbuminaemic. Its reason: a higher unbound fraction, enhanced clearance and a shortened half-life.
-
-Gandia and colleagues went back to the studies the guidance cites. On the left: the measured half-life is 4 to 5 hours in ICU patients, the same as in volunteers, for total and for unbound drug. The red dashed line is the 2.7 hours that my binding-only model predicted. Real patients did not follow it. Their argument: do not exclude ertapenem on this reasoning; optimise it, with 12-hourly dosing and unbound levels.
-
-Heil and Justo replied for the guidance and conceded that the sentence was an oversimplification: half-life depends on volume and clearance, both change in critical illness, and albumin's own effect cannot be isolated. They keep the advice as caution with imperfect data, not as proof.
-
-Two caveats of mine. These are studies of 6, 8 and 17 patients. And in two of them, unbound concentrations still fell below target late in the interval in some patients.
-
-Transition: so does low albumin show up in outcomes?
-
-**Background and if asked.** The exchange, published online in Clinical Infectious Diseases in November 2026. IDSA 2026 guidance, question 1.3: ertapenem, imipenem and meropenem are all preferred for ESBL-producing Enterobacterales infections outside the urinary tract, with imipenem or meropenem preferred in patients who are critically ill and/or hypoalbuminaemic; the pharmacokinetic sentence is that a higher unbound fraction leads to "enhanced clearance and a shortened serum half-life"; the guidance calls the clinical data limited and conflicting. The 2024 version was worded more strongly.
-
-Gandia et al. (letter): the statement conflates total clearance with elimination of the active unbound drug; their Table 1 gathers the half-lives in the figure. Critically ill: Burkhardt 2007, 4.15 (SD 1.33) h; Liebchen 2014, total 4.71 (range 3.76-6.52) and unbound 4.36 (3.25-8.15) h; Brink 2009, geometric means 4.5 h total and 4.8 h unbound (arithmetic means 5.7 and 10.1 h, with very large standard deviations). Volunteers: Pletz 2004, 4.5 h after a single dose and 4.3 h at steady state; Majumdar 3.8 h; Musson, unbound, 4.7 h. They cite Jung 2026 (next slide) and argue for optimisation, 12-hourly dosing and unbound TDM, and that steering patients to meropenem has an ecological cost.
-
-Heil and Justo (reply, two of the guidance authors): concede "oversimplification"; half-life is a hybrid of volume and clearance; in critical illness renal function, fluid status and albumin move together, so albumin cannot be isolated. They use dalbavancin as the example (Lodise 2026: albumin was related to the unbound fraction but was not a covariate on clearance). They support studying a 2 g loading dose, 500 mg to 1 g every 12 hours, and TDM.
-
-What the same three ICU studies also showed, and why the caution is not empty: in Burkhardt, estimated (not measured) unbound concentrations stayed above 2 mg/L for only about 6 h of the 24; in Brink, two patients had unbound concentrations above 1 mg/L for only about 7 h; in Liebchen, unbound concentrations exceeded 2 mg/L for a median 72% of the interval, with unbound fractions of 31-54%. So the half-life argument fails, but low late-interval unbound concentrations in individual patients are real; the mechanism is more likely clearance and volume than albumin itself.
-
-Verification status: Pletz confirmed in the paper's own table; Liebchen and Burkhardt matched to text fragments of the originals; the Brink half-lives could not be checked in the original and rest on Gandia's table. Speak of "the studies as tabulated by Gandia".
-:::
-
-## In the binding-only model, a shorter interval shrinks the albumin effect on the trough (theoretical) {visibility="uncounted"}
-
-![](figures/binding_trough_regimens.png){fig-align="center" width="900"}
-
-::: aside
-Mechanistic simulation, not data; binding-only scenario (unbound clearance and tissue volume held constant). Premise: [@benet2002; @toutain2002; @gandia2023]
-:::
-
-::: notes
-**Say.** Backup, if asked why 12-hourly dosing or infusion is proposed for highly bound drugs. The same gram a day given five ways in the binding-only scenario. As the interval shortens the albumin penalty on the trough shrinks, and on continuous infusion it disappears. This is a theoretical illustration; these regimens are not licensed for ertapenem.
-
-**Background and if asked.** Binding-only scenario from the binding slide (unbound fraction 5% to 15%, unbound clearance and tissue volume unchanged). Ratio of the low-albumin to the normal-albumin unbound trough: 0.19 at q24h, 0.50 at q12h, 0.66 at q8h, 0.75 at q6h and 1.0 on continuous infusion, where the two points coincide because with no trough there is nothing for binding to change. fT\>MIC (0.5 mg/L) goes from 62% and 48% at q24h to 100% and 100% at q6h and on continuous infusion. Unbound AUC is 36.1 mg.h/L in every arm. The measured half-lives on the debate slide show that real ICU patients often do not follow the binding-only scenario, so this is the upper bound of the albumin effect, not its expected size.
-:::
 
 # What should I do? {background-color="#b20e10"}
 
