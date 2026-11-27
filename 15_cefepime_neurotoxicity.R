@@ -21,12 +21,12 @@ p <- ggplot(d, aes(y = grp)) +
   geom_segment(aes(x = lo, xend = hi, yend = grp), linewidth = 9, color = c(col_blue, col_red), lineend = "butt") +
   geom_point(aes(x = med), size = 6, shape = 21, fill = "white", color = c(col_blue, col_red), stroke = 1.6) +
   geom_text(aes(x = hi + 0.8, label = sprintf("median %.1f mg/L (IQR %.1f-%.1f)", med, lo, hi)), hjust = 0, size = 4.8, color = col_navy) +
-  annotate("text", x = 8.2, y = 2.72, label = "no neurotoxicity\nbelow 7.7 mg/L", size = 4.2, color = col_dark, lineheight = 0.9, vjust = 0, hjust = 0) +
-  annotate("text", x = 37.6, y = 2.72, label = "neurotoxicity in all\nabove 38.1 mg/L", size = 4.2, color = col_dark, lineheight = 0.9, vjust = 0, hjust = 1) +
+  annotate("text", x = 8.2, y = 2.72, label = "in this cohort: none\nbelow 7.7 mg/L", size = 4.2, color = col_dark, lineheight = 0.9, vjust = 0, hjust = 0) +
+  annotate("text", x = 37.6, y = 2.72, label = "in this cohort: all\nat or above 38.1 mg/L", size = 4.2, color = col_dark, lineheight = 0.9, vjust = 0, hjust = 1) +
   scale_x_continuous(limits = c(0, 45), breaks = seq(0, 40, 10), expand = c(0, 0)) +
   scale_y_discrete(expand = expansion(add = c(0.5, 1.0))) +
   labs(x = "Cefepime trough concentration (mg/L)", y = NULL,
-       title = "319 patients with a measured cefepime trough",
+       title = "319 patients who had a cefepime trough measured (retrospective TDM cohort)",
        subtitle = "Those with neurotoxicity had lower kidney function (median eGFR 35 vs 82 mL/min/1.73 m\u00b2)",
        caption = "Time course (Payne 2017, 135 cases): onset a median of 4 days (IQR 2-6) after starting cefepime - late enough to be blamed on\nthe sepsis - and improvement a median of 2 days (IQR 1-3) after stopping it. One in four cases occurred on renally appropriate doses.") +
   base_theme(17) + theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 15, lineheight = 0.9, color = col_dark),

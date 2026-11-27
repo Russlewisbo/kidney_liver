@@ -19,17 +19,17 @@ suppressPackageStartupMessages({library(dplyr); library(ggplot2); library(tidyr)
 col_blue <- "#1f77b4"; col_grey <- "#9aa3ad"; col_navy <- "#1f3a5f"; col_dark <- "#4a4a4a"; col_red <- "#b03a3a"
 
 tab <- tribble(~method, ~status, ~time, ~evidence, ~gap,
-  "Creatinine eGFR",                   "Today's default",                       "Routine",
+  "Creatinine eGFR\n(filtration-marker estimate)", "Today's default",                       "Routine",
     "ICU: R = 0.2 against measured\ncreatinine clearance",                          "Production falls in sepsis,\ncirrhosis and low muscle mass",
-  "Cystatin C\n(creatinine-cystatin C eGFR)", "Available now",                     "Same day where\nrun in-house",
-    "Cefepime nomogram: target attained\n76% vs 38% (simulation, n = 120)",         "Production rises with inflammation\nand steroids; underestimates in ICU",
-  "Proenkephalin (penKid)",            "Emerging biomarker",                   "Point of care",
+  "Cystatin C eGFR\n(filtration-marker estimate)", "Available now",                     "Same day where\nrun in-house",
+    "Cefepime nomogram: target attained\n76% vs 38% (simulation, n = 120)",         "Raised by inflammation and steroids;\ncohort excluded AKI stage 2+ and RRT",
+  "Proenkephalin (penKid)\n(filtration-marker estimate)", "Emerging biomarker",                   "Point of care",
     "P30 83% vs 80% for CKD-EPI 2021\n(n = 1,354, stable and ICU)",                 "No dosing data; ICU cohorts\nwithout a measured GFR",
-  "Iohexol plasma clearance",          "Reference method; can use\nthe CT contrast dose", "Hours; timed samples\nand HPLC",
-    "ICU, after CT: R² 0.88 against\nstandard low-dose iohexol (n = 26)",          "Laboratory-bound; best used\ninside Bayesian MIPD",
-  "Transdermal fluorescence\n(relmapirazin, chest sensor)", "FDA-approved 2025",   "8-24 h",
+  "Iohexol plasma clearance\n(measured GFR)", "Reference method; can use\nthe CT contrast dose", "Hours; timed samples\nand HPLC",
+    "ICU, after CT: R\u00b2 0.88 against\nstandard low-dose iohexol (n = 26)",          "Laboratory-bound; best used\ninside Bayesian MIPD",
+  "Transdermal fluorescence\n(measured GFR; chest sensor)", "FDA-approved 2025",   "8-24 h",
     "P30 94% against plasma\nmeasured GFR (n = 182)",                              "Not approved for GFR < 15 or > 120,\ndialysis or anuria; no ICU data") |>
-  mutate(row = rev(seq_len(n())), kind = ifelse(method == "Creatinine eGFR", "ref", "new"))
+  mutate(row = rev(seq_len(n())), kind = ifelse(grepl("^Creatinine eGFR", method), "ref", "new"))
 
 long <- tab |> pivot_longer(c(method, status, time, evidence, gap), names_to = "col", values_to = "txt") |>
   mutate(x = c(method = 0, status = 3.0, time = 5.35, evidence = 7.25, gap = 10.95)[col],

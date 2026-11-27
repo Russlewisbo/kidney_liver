@@ -35,5 +35,8 @@ p2 <- ggplot(aki, aes(pct, site)) +
        title = "AKI is present at diagnosis in 1 of 4 pneumonias") +
   base_theme(17) + theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 15, color = col_dark))
 
-p <- p2 + p1 + plot_layout(widths = c(1.15, 1))
+p <- p2 + p1 + plot_layout(widths = c(1.15, 1)) +
+  plot_annotation(caption = "One clinical database of hospitalised patients with infection (Crass 2019). Not the expected recovery rate in cirrhosis with septic shock.",
+                  theme = theme_minimal(base_size = 17) +
+                    theme(plot.caption = element_text(size = 12.5, color = col_dark, hjust = 0, margin = margin(t = 6))))
 ggsave("figures/aki_resolution.png", p, width = 12.5, height = 5.6, dpi = 300, bg = "white")

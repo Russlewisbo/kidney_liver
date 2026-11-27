@@ -55,8 +55,8 @@ pb <- ggplot(fo, aes(hr, study)) +
   scale_x_log10(limits = c(0.28, 1.6), breaks = c(0.3, 0.5, 1, 1.5)) +
   scale_y_discrete(expand = expansion(add = c(0.6, 0.7))) +
   labs(x = "Hazard ratio, in-hospital death (log)", y = NULL,
-       title = "Cohort: later adjustment,\nlower in-hospital mortality",
-       subtitle = "Observational; late adjusters must survive\nto be adjusted. Scoping review of 11 studies:\nhigh risk of bias") +
+       title = "Cohort: adjustment after 24 h,\nlower in-hospital mortality",
+       subtitle = "Observational; 48-h survivors only; the\nearly group was sicker at baseline. Not causal.\nScoping review of 11 studies: high risk of bias") +
   base_theme(16) + theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 12.5, lineheight = 0.9, color = col_dark))
 
 p <- pa + pb + plot_layout(widths = c(1.5, 1))

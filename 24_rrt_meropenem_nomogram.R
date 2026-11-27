@@ -92,8 +92,8 @@ p <- ggplot(d, aes(col, intensity, fill = mid)) +
                               "Urine >= 500 mL/24 h\nstandard target\n(>= 2 mg/L)", "Urine >= 500 mL/24 h\nhigher target\n(>= 4-8 mg/L)")) +
   labs(x = NULL, y = NULL,
        title = "Meropenem daily dose by continuous infusion, after a 1 g loading dose",
-       subtitle = "Redrawn from Roberts 2025, Table 2 (SMARRT: 300 patients, 22 ICUs, 12 countries)",
-       caption = "Median dose actually prescribed in this cohort: 3 g/day. For the commonest patient (anuric, CRRT 1.5-2 L/h)\n2 g/day covers even the higher target; 18.5% of patients had troughs above 20 mg/L.") +
+       subtitle = "Redrawn from Roberts 2025, Table 2 (300 patients, 22 ICUs, 12 countries: 179 from SMARRT, 121 from similar PK studies)",
+       caption = "Median dose prescribed in this cohort: 3 g/day. Below the 2 mg/L breakpoint: 1.3%. Above 20 mg/L (10 x the breakpoint): 18.5%.\nAbove 45 mg/L, a proposed toxicity threshold: 1.5%. Doses come from simulation; clinical benefit of the nomogram is unproven.") +
   theme_minimal(base_size = 17) +
   theme(panel.grid = element_blank(), panel.spacing.y = unit(0.45, "lines"),
         strip.placement = "outside",

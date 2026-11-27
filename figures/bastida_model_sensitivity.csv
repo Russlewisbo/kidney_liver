@@ -1,0 +1,13 @@
+"kidney","regimen","below_linear","below_power","trough_linear","trough_power"
+"Does not recover CrCl stays 20","Table dose 1 g q12h",0,0,7.8,7.8
+"Recovers to baseline CrCl 20 to 100","Table dose 1 g q12h",7.9,5.9,0.4,0.7
+"Augmented clearance CrCl 20 to 160","Table dose 1 g q12h",12.7,9.8,0,0.2
+"Does not recover CrCl stays 20","Standard dose 1 g q8h",0,0,16.7,16.7
+"Recovers to baseline CrCl 20 to 100","Standard dose 1 g q8h",0.3,0,1.9,2.7
+"Augmented clearance CrCl 20 to 160","Standard dose 1 g q8h",7.2,2.6,0.4,1.3
+"Does not recover CrCl stays 20","2 g load, then 1 g q8h over 3 h",0,0,20.2,20.2
+"Recovers to baseline CrCl 20 to 100","2 g load, then 1 g q8h over 3 h",0,0,3.2,4.4
+"Augmented clearance CrCl 20 to 160","2 g load, then 1 g q8h over 3 h",3.3,0,1,2.3
+"Does not recover CrCl stays 20","2 g load, then 2 g q8h over 3 h",0,0,40.4,40.4
+"Recovers to baseline CrCl 20 to 100","2 g load, then 2 g q8h over 3 h",0,0,6.4,8.7
+"Augmented clearance CrCl 20 to 160","2 g load, then 2 g q8h over 3 h",0,0,2,4.6

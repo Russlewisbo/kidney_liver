@@ -20,7 +20,7 @@ p1 <- ggplot(icons, aes(x, y, fill = arc)) +
   geom_tile(width = 0.82, height = 0.82) +
   scale_fill_manual(values = c("Augmented renal clearance" = col_blue, "Not augmented" = "#dfe3e8"), name = NULL) +
   coord_equal() + theme_void(base_size = 17) +
-  labs(title = "39 of 100 ICU patients have ARC", subtitle = "Pooled prevalence, 70 studies (Hefny 2022)\nCrCl >= 130 mL/min/1.73 m\u00b2") +
+  labs(title = "About 39 of 100 ICU patients have ARC", subtitle = "Pooled across 70 heterogeneous studies (Hefny 2022):\nsepsis 33%, mixed 36%, trauma 58%, neuro ICU 74%\nCrCl >= 130 mL/min/1.73 m\u00b2") +
   theme(legend.position = "bottom", legend.text = element_text(size = 13.5),
         plot.title = element_text(face = "bold", color = col_navy, size = 16, hjust = 0.5),
         plot.subtitle = element_text(color = col_dark, size = 12.5, hjust = 0.5), plot.margin = margin(8, 14, 8, 8))
@@ -34,7 +34,7 @@ p2 <- ggplot(exp, aes(metric, pct, fill = metric)) +
   geom_text(aes(label = paste0(pct, "%\n", frac)), vjust = -0.25, size = 5.2, fontface = "bold", color = col_navy, lineheight = 0.9) +
   scale_fill_manual(values = c("Trough < MIC" = col_blue, "Trough < 4 x MIC" = col_navy), guide = "none") +
   scale_y_continuous(limits = c(0, 100), expand = c(0, 0), labels = \(x) paste0(x, "%")) +
-  labs(x = NULL, y = "Beta-lactam troughs below target", title = "Standard doses miss the target in ICU patients",
+  labs(x = NULL, y = "Beta-lactam troughs below target", title = "One ICU cohort: troughs often below target",
        subtitle = "Udy 2012: 52 troughs with a paired 8-h CrCl.\nCrCl >= 130 predicted a sub-target trough (P < 0.001);\nARC: 2.5-fold odds of missing 100% fT>MIC (Wong 2018)") +
   base_theme(17) + theme(panel.grid.major.x = element_blank(),
                          axis.text.x = element_text(size = 14.5, color = col_navy, face = "bold"))

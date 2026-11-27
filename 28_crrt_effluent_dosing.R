@@ -50,7 +50,7 @@ pa <- ggplot(steps) +
   scale_y_continuous(limits = c(1.2, 6.8), breaks = 2:6) +
   labs(x = "Effluent flow rate (L/h)", y = "Daily maintenance dose (g)",
        title = "Daily dose rises with the effluent flow rate, back towards the dose for normal kidney function",
-       subtitle = "Dashed line: daily dose with normal kidney function. Aztreonam-avibactam keeps its loading dose; cefiderocol has none") +
+       subtitle = "Dashed line: daily dose with normal kidney function. Aztreonam-avibactam keeps a loading dose, set by band; cefiderocol has none") +
   theme_minimal(base_size = 15) +
   theme(panel.grid.minor = element_blank(), panel.spacing.x = unit(1.2, "lines"),
         strip.text = element_text(face = "bold", color = col_navy, size = 12.5, lineheight = 0.95),
@@ -87,6 +87,6 @@ pb <- ggplot(sc, aes(sc, agent)) +
         plot.margin = margin(8, 10, 4, 8))
 
 p <- pa + pb + plot_layout(widths = c(3.4, 1)) +
-  plot_annotation(caption = "Effluent = all fluid leaving the circuit per hour (replacement + dialysate + net removal). Cefiderocol: in vitro CRRT clearance = 0.497 + 0.655 x effluent (L/h).\nRegimens assume no residual kidney function; re-dose when the flow rate changes, CRRT stops, or urine returns.",
-                  theme = theme(plot.caption = element_text(hjust = 0, size = 11.5, color = col_red, lineheight = 1.0)))
+  plot_annotation(caption = "Effluent = all fluid leaving the circuit per hour (replacement + dialysate + net removal). Cefiderocol: in vitro CRRT clearance = 0.497 + 0.655 x effluent (L/h).\nLabel regimens are initial doses that assume no residual kidney function; recalculate when the delivered flow rate changes, CRRT stops, or urine returns.",
+                  theme = theme_minimal(base_size = 17) + theme(plot.caption = element_text(hjust = 0, size = 11.5, color = col_red, lineheight = 1.0)))
 ggsave("figures/crrt_effluent_dosing.png", p, width = 16, height = 6.6, dpi = 300, bg = "white")

@@ -1,12 +1,11 @@
 /*-- scss:defaults --*/
 
 // fonts
-@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&display=swap');
 
-$font-family-sans-serif: 'Jost', 'DejaVu Sans', Helvetica, Arial, sans-serif !default;
+$font-family-sans-serif: Helvetica, 'Helvetica Neue', Arial, sans-serif !default;
 $font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas,
   "Liberation Mono", "Courier New", monospace !default;
-$presentation-font-size-root: 24px !default;
+$presentation-font-size-root: 22px !default;
 $presentation-font-smaller: 0.7 !default;
 $presentation-line-height: 1.05 !default;
 

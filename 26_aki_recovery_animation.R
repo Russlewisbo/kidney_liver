@@ -10,21 +10,31 @@
 #
 # MECHANISTIC SIMULATION OF ONE PATIENT - not data, no variability.
 # Three coupled models, all deterministic:
-#  (1) Kidney. Measured creatinine clearance rises 20 -> 190 mL/min, logistic,
+#  (1) Kidney. Measured creatinine clearance rises 20 -> 160 mL/min, logistic,
 #      half-recovery at 22 h, most of it between hours 16 and 28 - the abrupt
-#      return of urine output when septic shock reverses. ASSUMED BY ME. The 190
+#      return of urine output when septic shock reverses. ASSUMED BY ME. The 160
 #      plateau is augmented renal
 #      clearance (CrCl >= 130), reported in ~4 of 10 ICU patients - the deck's
 #      own ARC slide - and favoured by the hyperdynamic circulation of cirrhosis.
-#  (2) Creatinine. One compartment, V = 42 L (0.6 x 70 kg), constant production
+#  (2) Creatinine. One compartment, V = 55 L (total body water of a resuscitated
+#      patient with ascites), constant production
 #      P = 50 mg/h, so that a clearance of 100 mL/min returns her stated baseline
 #      of 0.8 mg/dL. dCr/dt = (P - CLcr(t)*Cr)/V. Laboratory creatinine is
 #      sampled once a day (0, 24, 48 h), as in practice.
-#      Cockcroft-Gault for a 58-year-old 70 kg man = 79.7 / Cr(mg/dL).
+#      Cockcroft-Gault for a 58-year-old woman of 82 kg (actual weight, with
+#      ascites) = (140 - 58) x 82 x 0.85 / (72 x Cr) = 79.4 / Cr(mg/dL): 38 mL/min
+#      at admission, the 26-50 mL/min band of the meropenem label (1 g q12h for
+#      intra-abdominal infection). Her UNDERLYING clearance at that moment is
+#      20 mL/min, which the label would dose at 500 mg q12h: the estimate overstates
+#      it because the creatinine has not yet reached steady state.
 #  (3) Meropenem. One compartment, V = 28.2 L (Bastida 2020, JAC; decompensated
 #      cirrhosis, n = 54). CL(t) = 2.4 L/h non-renal + 0.085 L/h per mL/min of
 #      measured creatinine clearance; the slope is calibrated so that CrCl 70
 #      returns the Bastida typical CL of 8.35 L/h.
+#      ILLUSTRATIVE MODEL: only V and the typical clearance come from Bastida 2020;
+#      the linear clearance relationship and the kidney trajectory are the
+#      presenter's. The published covariate model is a power function of creatinine
+#      clearance and MELD; 32_bastida_model_sensitivity.R compares the two.
 #      Binding ~2%, so unbound = total. MIC 2 mg/L (EUCAST breakpoint).
 #      dA/dt = R(t) - (CL(t)/V) A, explicit Euler, dt = 0.001 h.
 #
@@ -44,7 +54,7 @@ V <- 28.2; CL_nr <- 2.4; slope <- (8.35 - CL_nr)/70; MIC <- 2; MIC4 <- 8
 plateau <- 160
 crcl <- function(t) 20 + (plateau - 20)/(1 + exp(-(t - 22)/2.5))
 CLt  <- function(t) CL_nr + slope * crcl(t)
-CG   <- function(cr_mgdl) (140 - 58) * 70 / (72 * cr_mgdl)
+CG   <- function(cr_mgdl) (140 - 58) * 82 * 0.85 / (72 * cr_mgdl)   # woman, 82 kg
 
 dt <- 0.001; tg <- seq(0, 48, by = dt)
 # ---- creatinine kinetics ----------------------------------------------------
@@ -106,6 +116,8 @@ write.csv(d |> filter(abs(t %% 0.02) < 1e-9), "figures/aki_recovery_sim.csv", ro
 lab_int <- iv |> mutate(mid = lo + 6, lab = paste0(round(100*ft), "%"),
                         col = ifelse(ft > 0.999, col_navy, col_red))
 sc <- 60   # creatinine (mg/dL) -> CrCl axis
+cap_sim <- paste("Simulation of one assumed recovery trajectory, not data. MIC 2 mg/L (EUCAST breakpoint); no between-patient variability.",
+                 "Illustrative model: volume and typical clearance from Bastida 2020; clearance relationship and kidney trajectory set by the presenter.", sep = "\n")
 
 make_frame <- function(tmax, shade = FALSE, comp = FALSE, summary = FALSE, hi = FALSE) {
   dd <- d |> filter(t <= tmax, t >= 0.01)
@@ -163,7 +175,10 @@ make_frame <- function(tmax, shade = FALSE, comp = FALSE, summary = FALSE, hi = 
                              label = sprintf("%.1f mg/dL", cr), hjust = hj),
                          inherit.aes = FALSE, size = 4.2, color = col_red, fontface = "bold")
   }
-  (p1 / p2) + plot_layout(heights = c(2.0, 1.3))
+  (p1 / p2) + plot_layout(heights = c(2.0, 1.3)) +
+    plot_annotation(caption = cap_sim,
+                    theme = theme_minimal(base_size = 17) +
+                      theme(plot.caption = element_text(size = 11.5, color = col_dark, hjust = 0, margin = margin(t = 2))))
 }
 
 frames <- list(list(tmax = 12), list(tmax = 24), list(tmax = 36), list(tmax = 48),

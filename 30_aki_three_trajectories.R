@@ -2,9 +2,11 @@
 # Final build of the hypothetical-patient slide: the SAME patient and the SAME
 # models as 26_aki_recovery_animation.R, run for three kidneys and two doses,
 # and summarised as TABLES (the concentration curves were too busy).
-# THE POINT: the two dosing errors are not symmetrical. If the kidney recovers,
-# the table dose under-doses her; if it does not, the full dose over-exposes her
-# only modestly for 48 h: troughs about 20 mg/L against a 45 mg/L threshold.
+# THE POINT: at the first dose the kidney's course is unknown. If it recovers,
+# the table dose spends hours below the selected MIC; if it does not, the full
+# dose gives higher exposure (troughs about 17-20 mg/L). 45 mg/L is a PROPOSED
+# trough threshold from retrospective data (Imani 2017, used in Roberts 2025):
+# one simulated trough below it does not establish safety.
 #
 # MECHANISTIC SIMULATION OF ONE PATIENT - not data, no variability.
 # Kidney: measured CrCl = 20 + (plateau - 20) / (1 + exp(-(t - 22) / 2.5)).
@@ -78,7 +80,7 @@ draw_table <- function(reg_ids, reg_heads, head_fills, costs, widths, title, sub
   if (has_cost) cells <- bind_rows(cells, tibble(row = 1:3, col = nreg + 2, txt = costs, fill = "white", colr = col_dark, face = "plain"))
   cells <- cells |> mutate(xmin = xl[col], xmax = xr[col], ymin = 3 - row, ymax = 4 - row)
   hdr <- tibble(col = seq_along(widths), xmin = xl, xmax = xr,
-                txt = c("Her kidney over 48 h", reg_heads, if (has_cost) "What it costs"),
+                txt = c("Her kidney over 48 h", reg_heads, if (has_cost) "What the simulation shows"),
                 fill = c(col_navy, head_fills, if (has_cost) col_navy))
   p <- ggplot() +
     geom_rect(data = hdr, aes(xmin = xmin, xmax = xmax, ymin = 3, ymax = 3.85, fill = fill), color = "white", linewidth = 1.2) +
@@ -99,23 +101,23 @@ draw_table <- function(reg_ids, reg_heads, head_fills, costs, widths, title, sub
   ggsave(file, p, width = 12.5, height = 6.6, dpi = 300, bg = "white")
 }
 
-cap <- "Hours below MIC: out of the first 48 h. Trough: level at 48 h. Simulation, not data; MIC 2 mg/L."
+cap <- "Hours below MIC: out of the first 48 h. Trough: level at 48 h. Simulation of one patient, not data; MIC 2 mg/L (EUCAST breakpoint)."
 draw_table(c("tab", "std"),
            c("Renal-dosing table\n1 g q12h", "Unreduced standard dose\n1 g q8h"),
            c(col_red, col_blue),
-           c("Standard dose: more than she\nneeds, but far under the\n45 mg/L toxicity threshold",
-             "Table dose under-doses her",
-             "Table dose under-doses her;\neven the standard dose falls short"),
+           c("Standard dose: higher exposure,\nbelow the proposed 45 mg/L\nthreshold in this simulation",
+             "Table dose: 8 h below\nthe selected MIC",
+             "Table dose: 13 h below the\nselected MIC; standard dose: 7 h"),
            c(3.5, 2.7, 3.1, 3.7),
-           "Same patient, three kidneys, two doses: the two errors do not cost the same",
+           "Same patient, three kidney trajectories, two doses (simulation)",
            "At the first dose you cannot tell which kidney she has. Both doses as 30-minute infusions", cap,
            "figures/aki_three_trajectories.png")
 draw_table(c("tab", "std", "ei1", "ei2"),
            c("Renal-dosing table\n1 g q12h", "Standard dose\n1 g q8h", "2 g load, then\n1 g q8h over 3 h", "2 g load, then\n2 g q8h over 3 h"),
            c(col_red, col_grey, col_blue, col_blue), NULL,
            c(3.4, 2.4, 2.4, 2.4, 2.4),
-           "A loading dose and extended infusion close the gap the standard dose leaves",
+           "In this simulation, a loading dose and extended infusion narrow the gap",
            "Same patient and kidneys as before. Left two columns: 30-minute infusions. Boxed: loading dose, then 3-hour infusions",
-           paste(cap, "Amber: nearing the 45 mg/L toxicity threshold."),
+           paste(cap, "\nAmber: nearing 45 mg/L, a trough threshold proposed from retrospective data."),
            "figures/aki_three_trajectories_ei.png", emph = 4:5)
 cat("tables written\n")
