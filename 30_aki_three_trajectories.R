@@ -1,6 +1,7 @@
 # =============================================================================
 # Final build of the hypothetical-patient slide: the SAME patient and the SAME
-# models as 26_aki_recovery_animation.R, run for three kidneys and two doses.
+# models as 26_aki_recovery_animation.R, run for three kidneys and two doses,
+# and summarised as TABLES (the concentration curves were too busy).
 # THE POINT: the two dosing errors are not symmetrical. If the kidney recovers,
 # the table dose under-doses her; if it does not, the full dose over-exposes her
 # only modestly for 48 h: troughs about 20 mg/L against a 45 mg/L threshold.
@@ -12,7 +13,16 @@
 #   Augmented clearance: plateau 160 (the trajectory in builds 1-6).
 # Meropenem: V 28.2 L (Bastida 2020), CL = 2.4 + 0.085 x CrCl L/h, MIC 2 mg/L.
 # Regimens: TABLE 1 g q12h over 30 min.
-#           FULL  2 g load over 30 min, then 1 g q8h over 3 h.
+#           STD   1 g q8h over 30 min (the unreduced standard dose; no load).
+#           EI1   2 g load over 30 min, then 1 g q8h over 3 h.
+#           EI2   2 g load over 30 min, then 2 g q8h over 3 h.
+# Two tables are written:
+#   aki_three_trajectories.png     table dose vs unreduced standard dose (last
+#                                  build of the patient slide; extended infusion
+#                                  has not been introduced yet at that point)
+#   aki_three_trajectories_ei.png  the same, plus the two loading-dose +
+#                                  extended-infusion regimens (shown just before
+#                                  the prolonged-infusion evidence slide)
 # Toxicity reference: trough 45 mg/L, the threshold used in SMARRT (Roberts 2025).
 # Keep the model constants in step with 26_aki_recovery_animation.R.
 # =============================================================================
@@ -30,61 +40,82 @@ sim <- function(rate, plateau) {
   for (i in 2:length(tg)) A[i] <- A[i-1] + dt * (rate[i-1] - CLv[i-1]/V * A[i-1])
   A/V
 }
-r_tab  <- rate_fun(tg, seq(0, 47.9, by = 12), 1000, 0.5)
-r_full <- rate_fun(tg, 0, 2000, 0.5) + rate_fun(tg, seq(8, 47.9, by = 8), 1000, 3)
+regs <- list(
+  tab = rate_fun(tg, seq(0, 47.9, by = 12), 1000, 0.5),
+  std = rate_fun(tg, seq(0, 47.9, by = 8), 1000, 0.5),
+  ei1 = rate_fun(tg, 0, 2000, 0.5) + rate_fun(tg, seq(8, 47.9, by = 8), 1000, 3),
+  ei2 = rate_fun(tg, 0, 2000, 0.5) + rate_fun(tg, seq(8, 47.9, by = 8), 2000, 3))
+plateaus <- c(20, 100, 160)
+rows <- c("Does not recover\nCrCl stays 20 mL/min", "Recovers to her baseline\nCrCl 20 to 100 mL/min", "Augmented clearance\nCrCl 20 to 160 mL/min")
 
-scen <- tibble(plateau = c(20, 100, 160),
-               name = c("Kidney does not recover", "Recovers to her baseline", "Recovers into augmented clearance"),
-               sub  = c("CrCl stays 20 mL/min", "CrCl 20 to 100 mL/min", "CrCl 20 to 160 mL/min (builds 1-6)"))
-res <- lapply(seq_len(nrow(scen)), function(k) {
-  tibble(t = tg, Table = sim(r_tab, scen$plateau[k]), Full = sim(r_full, scen$plateau[k]), k = k)
-}) |> bind_rows()
+res <- expand.grid(k = 1:3, reg = names(regs), stringsAsFactors = FALSE) |> as_tibble()
+res$below <- NA_real_; res$trough <- NA_real_
+for (i in seq_len(nrow(res))) {
+  C <- sim(regs[[res$reg[i]]], plateaus[res$k[i]])
+  res$below[i]  <- sum(C[tg >= 0.5] <= MIC) * dt     # hours below MIC in the first 48 h
+  res$trough[i] <- C[length(C)]                       # concentration at 48 h
+}
+print(as.data.frame(res |> mutate(across(c(below, trough), \(x) round(x, 1)))))
 
-post <- res$t >= 0.5
-summ <- res |> filter(t >= 0.5) |> group_by(k) |>
-  summarise(below_tab = sum(Table <= MIC)*dt, below_full = sum(Full <= MIC)*dt,
-            ft_tab_24_48  = 100*mean(Table[t >= 24] > MIC), ft_full_24_48 = 100*mean(Full[t >= 24] > MIC),
-            min_full_24_48 = min(Full[t >= 24]), max_full = max(Full),
-            trough_full_48 = Full[n()], trough_tab_48 = Table[n()], .groups = "drop")
-print(as.data.frame(summ |> mutate(across(-k, \(x) round(x, 1)))))
+# cell text and colour: red = time below MIC, amber = trough within 20% of the
+# 45 mg/L toxicity threshold, blue = covered
+cell <- function(below, trough) {
+  short <- below >= 0.05; near_tox <- trough >= 0.8 * TOX
+  tibble(txt = ifelse(below >= 0.95, sprintf("%.0f h below MIC", below),
+               ifelse(short, "Under 1 h below MIC", sprintf("Always above MIC\ntrough %.0f mg/L", trough))),
+         fill = ifelse(below >= 0.95, "#f6dede", ifelse(short, "#fbeeee", ifelse(near_tox, "#fbe9cf", "#eef4fb"))),
+         colr = ifelse(short, col_red, ifelse(near_tox, "#8a5a00", col_navy)))
+}
 
-scen <- scen |> mutate(k = row_number()) |> left_join(summ, by = "k") |>
-  mutate(facet = factor(paste0(name, "\n", sub), levels = paste0(name, "\n", sub)),
-         note = c(
-           sprintf("Troughs: full dose %.0f mg/L, table dose %.0f mg/L.\nBoth above MIC; the full dose stays under\nthe 45 mg/L trough threshold for toxicity", trough_full_48[1], trough_tab_48[1]),
-           sprintf("Hours below MIC in 48 h:\ntable dose %.0f h, full dose %.0f h", below_tab[2], below_full[2]),
-           sprintf("Hours below MIC in 48 h:\ntable dose %.0f h, full dose %.0f h.\nFull dose is not enough: follow the urine up", below_tab[3], below_full[3])),
-         verdict = c("Cost of the full dose: modest", "Cost of the table dose: real", "Cost of the table dose: large"),
-         vcol = c(col_blue, col_red, col_red))
-long <- res |> filter(t >= 0.01, abs((t*1000) %% 20) < 1e-6) |>
-  pivot_longer(c(Table, Full), names_to = "regimen", values_to = "C") |>
-  left_join(scen |> select(k, facet), by = "k") |>
-  mutate(regimen = factor(regimen, c("Table", "Full"),
-                          c("Renal-dosing table: 1 g q12h", "Full dose: 2 g load, then 1 g q8h over 3 h")))
+draw_table <- function(reg_ids, reg_heads, head_fills, costs, widths, title, subtitle, caption, file, emph = integer(0)) {
+  nreg <- length(reg_ids); has_cost <- !is.null(costs)
+  xl <- c(0, cumsum(widths))[seq_along(widths)]; xr <- cumsum(widths); W <- sum(widths)
+  cells <- tibble(row = 1:3, col = 1, txt = rows, fill = "#eef1f5", colr = col_navy, face = "bold")
+  for (j in seq_len(nreg)) {
+    r <- res |> filter(reg == reg_ids[j]) |> arrange(k)
+    cells <- bind_rows(cells, bind_cols(tibble(row = 1:3, col = j + 1, face = "bold"), cell(r$below, r$trough)))
+  }
+  if (has_cost) cells <- bind_rows(cells, tibble(row = 1:3, col = nreg + 2, txt = costs, fill = "white", colr = col_dark, face = "plain"))
+  cells <- cells |> mutate(xmin = xl[col], xmax = xr[col], ymin = 3 - row, ymax = 4 - row)
+  hdr <- tibble(col = seq_along(widths), xmin = xl, xmax = xr,
+                txt = c("Her kidney over 48 h", reg_heads, if (has_cost) "What it costs"),
+                fill = c(col_navy, head_fills, if (has_cost) col_navy))
+  p <- ggplot() +
+    geom_rect(data = hdr, aes(xmin = xmin, xmax = xmax, ymin = 3, ymax = 3.85, fill = fill), color = "white", linewidth = 1.2) +
+    geom_text(data = hdr, aes(x = (xmin + xmax)/2, y = 3.425, label = txt), color = "white", fontface = "bold", size = 5.0, lineheight = 0.92) +
+    geom_rect(data = cells, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax, fill = fill), color = "white", linewidth = 1.2) +
+    geom_text(data = cells, aes(x = (xmin + xmax)/2, y = (ymin + ymax)/2, label = txt, color = colr, fontface = face),
+              size = 5.3, lineheight = 0.95)
+  if (length(emph)) p <- p + annotate("rect", xmin = xl[min(emph)], xmax = xr[max(emph)], ymin = 0, ymax = 3.85,
+                                      fill = NA, color = col_blue, linewidth = 1.6)
+  p <- p + scale_fill_identity() + scale_color_identity() +
+    scale_x_continuous(limits = c(-0.02, W + 0.02), expand = c(0, 0)) + scale_y_continuous(limits = c(-0.02, 3.87), expand = c(0, 0)) +
+    labs(title = title, subtitle = subtitle, caption = caption) +
+    theme_void(base_size = 17) +
+    theme(plot.title = element_text(face = "bold", color = col_red, size = 18, margin = margin(b = 4)),
+          plot.subtitle = element_text(color = col_dark, size = 13.5, margin = margin(b = 12)),
+          plot.caption = element_text(color = col_dark, size = 12.5, hjust = 0, margin = margin(t = 10)),
+          plot.margin = margin(14, 16, 12, 16))
+  ggsave(file, p, width = 12.5, height = 6.6, dpi = 300, bg = "white")
+}
 
-p <- ggplot(long, aes(t, C)) +
-  annotate("rect", xmin = 0, xmax = 48, ymin = 0.25, ymax = MIC, fill = "#fbeeee") +
-  geom_hline(yintercept = MIC, color = col_red, linewidth = 0.7) +
-  geom_hline(yintercept = TOX, color = col_dark, linewidth = 0.6, linetype = "dashed") +
-  geom_line(aes(color = regimen), linewidth = 1.05) +
-  geom_text(data = scen, aes(x = 47.5, y = TOX*1.32, label = "toxicity threshold (trough) 45 mg/L"), hjust = 1, size = 3.7, color = col_dark) +
-  geom_text(data = scen, aes(x = 47.5, y = MIC*1.3, label = "MIC 2"), hjust = 1, size = 3.7, color = col_red, fontface = "bold") +
-  geom_label(data = scen, aes(x = 1, y = 0.31, label = note), hjust = 0, vjust = 0, size = 4.0, lineheight = 0.92,
-             color = col_navy, fill = "white", label.r = unit(0, "pt"), label.size = 0.3) +
-  geom_text(data = filter(scen, vcol == col_blue), aes(x = 24, y = 300, label = verdict), color = col_blue, size = 5.4, fontface = "bold") +
-  geom_text(data = filter(scen, vcol == col_red), aes(x = 24, y = 300, label = verdict), color = col_red, size = 5.4, fontface = "bold") +
-  facet_wrap(~facet, nrow = 1) +
-  scale_color_manual(values = c(col_red, col_blue), name = NULL) +
-  scale_y_log10(limits = c(0.25, 420), breaks = c(0.5, 2, 10, 45, 100), labels = c("0.5", "2", "10", "45", "100")) +
-  scale_x_continuous(limits = c(0, 48), breaks = seq(0, 48, 12), labels = c("0", "12", "24", "36", "48 h"), expand = c(0.01, 0)) +
-  labs(x = "Time from the first dose", y = "Meropenem (mg/L)",
-       title = "Same patient, three kidneys, two doses: the two errors do not cost the same",
-       subtitle = "At the first dose you cannot tell which kidney she has. Mechanistic simulation, not data") +
-  theme_minimal(base_size = 17) +
-  theme(panel.grid.minor = element_blank(), legend.position = "bottom", legend.text = element_text(size = 14.5),
-        plot.title = element_text(face = "bold", color = col_red, size = 16.2),
-        plot.subtitle = element_text(color = col_dark, size = 12.8),
-        strip.text = element_text(face = "bold", color = col_navy, size = 13.5, lineheight = 0.95),
-        panel.spacing = unit(1.1, "lines"), plot.margin = margin(6, 10, 4, 8))
-ggsave("figures/aki_three_trajectories.png", p, width = 12.5, height = 6.6, dpi = 300, bg = "white")
-cat("figure written\n")
+cap <- "Hours below MIC: out of the first 48 h. Trough: level at 48 h. Simulation, not data; MIC 2 mg/L."
+draw_table(c("tab", "std"),
+           c("Renal-dosing table\n1 g q12h", "Unreduced standard dose\n1 g q8h"),
+           c(col_red, col_blue),
+           c("Standard dose: more than she\nneeds, but far under the\n45 mg/L toxicity threshold",
+             "Table dose under-doses her",
+             "Table dose under-doses her;\neven the standard dose falls short"),
+           c(3.5, 2.7, 3.1, 3.7),
+           "Same patient, three kidneys, two doses: the two errors do not cost the same",
+           "At the first dose you cannot tell which kidney she has. Both doses as 30-minute infusions", cap,
+           "figures/aki_three_trajectories.png")
+draw_table(c("tab", "std", "ei1", "ei2"),
+           c("Renal-dosing table\n1 g q12h", "Standard dose\n1 g q8h", "2 g load, then\n1 g q8h over 3 h", "2 g load, then\n2 g q8h over 3 h"),
+           c(col_red, col_grey, col_blue, col_blue), NULL,
+           c(3.4, 2.4, 2.4, 2.4, 2.4),
+           "A loading dose and extended infusion close the gap the standard dose leaves",
+           "Same patient and kidneys as before. Left two columns: 30-minute infusions. Boxed: loading dose, then 3-hour infusions",
+           paste(cap, "Amber: nearing the 45 mg/L toxicity threshold."),
+           "figures/aki_three_trajectories_ei.png", emph = 4:5)
+cat("tables written\n")

@@ -557,3 +557,18 @@ $panel-sidebar-padding: 0.5em;
 .reveal section div.aside a:hover {
   color: inherit !important;
 }
+
+// Tables used only for layout (words beside pictures): no rules or borders.
+.reveal .slide.no-table-lines table,
+.reveal .slide.no-table-lines table thead,
+.reveal .slide.no-table-lines table tbody,
+.reveal .slide.no-table-lines table tr,
+.reveal .slide.no-table-lines table th,
+.reveal .slide.no-table-lines table td {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.reveal .slide.no-table-lines table td {
+  vertical-align: middle !important;
+}

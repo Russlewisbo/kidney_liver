@@ -1,7 +1,7 @@
 # =============================================================================
 # Speaker notes as a stand-alone document. Reads every ::: notes block in
 # pkpd_organ_failure_v2.qmd and writes speaker_notes.qmd, rendered to PDF
-# (print or tablet) and Word (editable). Re-run after editing the deck.
+# (print or tablet), Word (editable) and Markdown (speaker_notes.md). Re-run after editing the deck.
 # Slide numbers follow the deck's flat count (slide-number c/t): the deck has no
 # YAML-generated title slide, so the first `#` slide is 1; slides marked
 # visibility="uncounted" (the backup section) get no number and no clock time.
@@ -53,6 +53,8 @@ out <- c("---",
          "    margin: {x: 2cm, y: 2cm}",
          "    fontsize: 11pt",
          "  docx: default",
+         "  gfm:",
+         "    output-file: speaker_notes.md",
          "---",
          "",
          paste0("Generated from `", deck, "` by `29_speaker_notes.R`; edit the notes in the deck and re-run the script, not this file. ",
@@ -65,7 +67,7 @@ for (s in slides) {
   if (s$counted) n <- n + 1
   mins <- minutes_of(s$notes)
   clock <- clock + mins
-  label <- if (s$counted) paste0("Slide ", n) else "Unnumbered"
+  label <- if (s$counted) paste0("Slide ", n) else "Backup, not numbered"
   meta <- c(if (mins > 0) paste0("about ", mins, " min, clock ", fmt_clock(clock)),
             if (s$builds > 0) paste0(s$builds, if (s$builds == 1) " click" else " clicks", " to build"),
             if (s$section) "section divider")
