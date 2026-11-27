@@ -316,7 +316,7 @@ Transition: one group the creatinine cannot see at all.
 :::
 
 
-## In cirrhosis, GFR equations overestimate once the true value falls below 60: by 10 to 22 mL/min
+## In cirrhosis, GFR equations overestimate once <br> the true value falls below 60: by 10 to 22 mL/min
 
 <br>
 
@@ -548,7 +548,7 @@ And the honest gap, which belongs on this slide rather than buried: no outcome s
 If challenged: one deterministic patient, parameters chosen so that the normal-albumin case reproduces ertapenem's textbook 4 h half-life; the 5% to 15% shift in unbound fraction is conservative: Liebchen 2014 measured 31-54% unbound ertapenem in ICU patients (backup slide), which would empty the trough further. Two concessions. First, 48% fT\>MIC still clears the conventional 40% carbapenem target at the breakpoint MIC, so this figure alone does not explain a mortality odds ratio of 4.6; the mechanism becomes sufficient only with higher unbound fractions, augmented clearance or a 100% target. Present it as the plausible mechanism, not the demonstrated one. Second, the same identity cuts against the caspofungin backup slide: caspofungin is highly bound, low-extraction and AUC-driven, so a lower TOTAL AUC with low albumin does not by itself mean a lower unbound AUC. The identity - unbound AUC independent of binding - is not a parameter choice, it is algebra, and it is the only part of the figure you need to defend.
 :::
 
-## In ICU patients, protein binding spans up to tenfold around the textbook value {visibility="uncounted"}
+## In ICU patients, protein binding spans up to tenfold <br> around the textbook value {visibility="uncounted"}
 
 ![](figures/unbound_fraction_range.png){fig-align="center" width="950"}
 
@@ -586,7 +586,9 @@ Transition: let me pull the three claims together on one timeline.
 **Background and if asked.** Answer to the question "is there outcome evidence?": yes, consistently in one direction, and almost all of it confounded. Albumin is one of the strongest prognostic markers in hospital medicine, so every cohort compares sick with sicker. Zusman 2015 is the exception that proves the point: prospective, 279 patients, the association between hypoalbuminaemia and 30-day death was OR 4.6 (2.1-10.1) with ertapenem and 1.2 (0.5-2.7) with imipenem or meropenem in the same cohort (P = 0.02 for the interaction). That design has not been repeated. Against it: Shah 2026 finds the same slower sterilisation with cefazolin, which is less bound and given q8h; Moser 2021 (measured unbound flucloxacillin) found the deaths among patients with HIGH free concentrations (14.8 vs 1.7 mg/L). Both findings fit the mechanism on the previous slide: the average unbound exposure is preserved, the trough is not, so the signal concentrates in the once-daily highly bound drugs and fades with shorter intervals and with lower-bound agents. Note that every study here is a total-concentration study - no outcome study measured unbound drug, which is the study still to be done. Full table: hypoalbuminaemia_outcomes_evidence_table.md in the repo.
 :::
 
-## In the first 48 hours dose for the infection; after that, dose for the organ function you measure
+## In the first 48 hours dose for the infection; <br> after that, dose for the organ function you measure
+
+<br> 
 
 ![](figures/dosing_timeline.png){fig-align="center" width="980"}
 
